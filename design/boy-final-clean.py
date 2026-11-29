@@ -9,7 +9,10 @@ out=lambda x,y: not(0<=x<W and 0<=y<H) or G[y][x]=='.'
 for y in range(0,25):
     for x in range(W):
         if G[y][x]=='X' and not any(out(x+dx,y+dy) for dx,dy in((1,0),(-1,0),(0,1),(0,-1))): G[y][x]='q'
-for y in range(39,58):
+for y in range(36,43):  # 下巴外框（屬於頭部）：維持深棕紫
+    for x in range(W):
+        if G[y][x]=='K': G[y][x]='X'
+for y in range(43,58):  # 帽 T 裡的深色才是衣服陰影
     for x in range(W):
         if G[y][x]=='K': G[y][x]='o'
 for y in range(58,H):
@@ -22,10 +25,10 @@ for (x,y) in [(18,30),(19,30),(34,30),(35,30)]: G[y][x]='v'
 for y in range(31,37):
     for x in list(range(9,17))+list(range(33,42)):
         if G[y][x]=='C': G[y][x]='S'
-for x0 in (11,35):
-    for dy,row in enumerate([".CCC.","CCCCC",".CCC."]):
+for x0 in (10,34):
+    for dy,row in enumerate([".CCCC.","CCCCCC",".CCCC."]):
         for i,c in enumerate(row):
-            if c=='C': G[33+dy][x0+i]='C'
+            if c=='C' and G[33+dy][x0+i] in 'Ss': G[33+dy][x0+i]='C'
 # mouth corners up: lift corners one row
 open('C_clean.txt','w').write('\n'.join(''.join(r) for r in G))
 def render(sc,path):
