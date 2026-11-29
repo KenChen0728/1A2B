@@ -57,7 +57,7 @@ changed=0
 for (x,y),d in sorted(D.items(),key=lambda t:-t[1]):
     if not(0<=x<W and 0<=y<H) or G[y][x]!='X': continue
     if y in (41,42): continue  # 下巴和衣服之間的分隔線（頭部外框），不修薄
-    if d>=4 or (d==3 and not corner(x,y)):
+    if d>=4:
         nb=[G[y+dy][x+dx] for dx in(-1,0,1) for dy in(-1,0,1) if 0<=x+dx<W and 0<=y+dy<H and G[y+dy][x+dx] not in '.XZW']
         if nb: G[y][x]=Counter(nb).most_common(1)[0][0]; changed+=1
 # 肩膀、袖子：外框只有 1 格的地方補到 2 格
