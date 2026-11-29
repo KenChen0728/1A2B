@@ -648,6 +648,84 @@ body.peeking .stack,body.peeking #toast{top:calc(176px + var(--safe-top))}
 .gonebar .prow{padding-block:4px}
 .offl{position:fixed;top:calc(10px + var(--safe-top));left:50%;transform:translateX(-50%);z-index:60;max-width:calc(100% - 32px);background:var(--a);color:#fff;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
 </style>
+<style id="themeV2">
+/* ===== 2026-11-30 新美術：可愛派對像素風（設計圖在 design/ref/） ===== */
+:root{
+  --paper:#fdf5e8; --grid:#f6e8d2; --card:#fffaf2; --ink:#3b2f5c; --fg:#3a3046; --muted:#7a6c7e;
+  --line:#ead9c0; --tile:#fff2dc; --key:#ffd65a; --keyfg:#3b2f4a; --ol:#3b2f4a; --sh:rgba(59,47,74,.22);
+  --red:#f0533e; --redd:#b33a2a; --blu:#2f86e6; --blud:#1d5fae; --tea:#55bf6a; --tead:#35884a;
+  --amb:#ffcf45; --ambd:#c9971c; --pur:#8f74d8; --purd:#5f4aa3; --pink:#f59ab0; --pinkd:#c9627e;
+  --a:#e23b2e; --b:#d08a00; --ok:#2f9a4d; --brand:#8f74d8;
+}
+body{background-color:var(--paper);
+  background-image:conic-gradient(var(--grid) 25%,transparent 0 50%,var(--grid) 0 75%,transparent 0);
+  background-size:36px 36px}
+.card{background:var(--card);border:3px solid var(--ol);border-radius:18px;box-shadow:0 4px 0 var(--sh)}
+.btn{border:0;border-radius:14px;color:#fff;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.35),0 0 0 3px var(--ol),0 5px 0 3px var(--ol);
+  text-shadow:-2px 0 var(--ol),2px 0 var(--ol),0 -2px var(--ol),0 2px var(--ol),-1.5px -1.5px var(--ol),1.5px -1.5px var(--ol),-1.5px 1.5px var(--ol),1.5px 1.5px var(--ol)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 0 3px var(--ol)}
+.btn.blue{background:var(--blu)}
+.btn.ghost{background:var(--tile);color:var(--ink);text-shadow:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08),0 0 0 2px var(--ol),0 3px 0 2px var(--ol)}
+.btn:disabled{filter:grayscale(.6) opacity(.7)}
+.homemenu .btn,.homeact .btn{border-radius:16px;box-shadow:inset 0 -7px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.35),0 0 0 3px var(--ol),0 5px 0 3px var(--ol);display:flex;align-items:center;justify-content:center;gap:12px}
+.homemenu .btn:active,.homeact .btn:active{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 0 3px var(--ol)}
+.homemenu #create{background:var(--red);--bs:var(--ol)}
+.homemenu #goJoin{background:var(--blu);--bs:var(--ol)}
+.homemenu #goSolo{background:var(--pur);--bs:var(--ol);color:#fff}
+.homemenu .bic,.homeact .bic{display:inline-flex;width:30px;height:30px;flex:0 0 auto}
+.homemenu .bic svg,.homeact .bic svg{width:100%;height:100%}
+.homeact #lookBtn{background:var(--tea)}
+.helpbtn{border:2px solid var(--ol);background:#e7defc;color:var(--ink);font-family:var(--f-disp);border-radius:12px;box-shadow:0 3px 0 var(--ol)}
+input[type=text],textarea{border:3px solid var(--ol);border-radius:12px;background:#fff}
+.pad button{background:var(--key);color:var(--ol);border:0;border-radius:12px;
+  box-shadow:inset 0 -5px 0 rgba(201,151,28,.55),inset 0 3px 0 rgba(255,255,255,.55),0 0 0 2.5px var(--ol),0 3px 0 2.5px var(--ol);
+  text-shadow:-1.5px 0 #fff,1.5px 0 #fff,0 -1.5px #fff,0 1.5px #fff}
+.pad button:active{transform:translateY(2px);box-shadow:inset 0 -3px 0 rgba(201,151,28,.55),0 0 0 2.5px var(--ol)}
+.pad [data-k="del"]{background:var(--pink);box-shadow:inset 0 -5px 0 rgba(160,60,90,.35),inset 0 3px 0 rgba(255,255,255,.45),0 0 0 2.5px var(--ol),0 3px 0 2.5px var(--ol);color:#8a2340}
+.pad [data-k="ok"]{background:var(--blu);color:#fff;text-shadow:-2px 0 var(--ol),2px 0 var(--ol),0 -2px var(--ol),0 2px var(--ol);box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.35),0 0 0 2.5px var(--ol),0 3px 0 2.5px var(--ol)}
+.tools .btn{color:var(--ol);text-shadow:none;font-family:var(--f-disp)}
+#hintBtn{background:#9be08a}
+[id$="Angel"].tool,#soloAngel,#mpAngel{background:#d9ccfb}
+#vsM{background:radial-gradient(circle at 50% 38%,#7653c9 0,#3a2470 55%,#22164a 100%)!important}
+#giveUp{background:#ffc2cf}
+.nfab{border:3px solid var(--ol);border-right:0;color:var(--ol);font-family:var(--f-disp);box-shadow:-2px 3px 0 var(--sh)}
+#notesFab{background:#ffd65a}
+#arenaFab{background:#c9b8f5}
+#chatFab{background:#9fd3ff}
+.pill{border:2px solid var(--ol);background:#fff;color:var(--ink);font-weight:600}
+h1{color:#fff;font-weight:400;letter-spacing:.02em;
+  text-shadow:-3px 0 var(--ol),3px 0 var(--ol),0 -3px var(--ol),0 3px var(--ol),-2px -2px var(--ol),2px -2px var(--ol),-2px 2px var(--ol),2px 2px var(--ol),0 5px var(--ol)}
+.sub{color:var(--muted)}
+.peek{color:var(--ink)}
+/* 首頁 */
+h1.logo{display:flex;flex-direction:column;align-items:center;line-height:1.05;margin:2px auto 0;position:relative;text-align:center}
+h1.logo .l1{font-size:24px;color:#ffd23f}
+h1.logo .l2{font-size:36px}
+h1 .la{color:#ff5a4a}
+h1 .lb{color:#4aa3ff}
+h1.logo .dec{position:absolute;width:30px;height:30px;text-shadow:none}
+h1.logo .dec svg{width:100%;height:100%}
+h1.logo .dec.sm{width:auto;height:auto}
+header.home .titlerow{position:relative;justify-content:center;width:100%;flex:0 0 auto}
+.homehero .mytag,.homehero #lookBtn{flex:0 0 auto}
+header.home .helpbtn{position:absolute;right:0;top:0}
+.ribbon{align-self:center;display:inline-block;background:#ffe9b8;border:3px solid var(--ol);border-radius:10px;padding:2px 14px;color:var(--ink);font-family:var(--f-disp);font-size:15px;box-shadow:0 3px 0 var(--sh);margin:6px auto 0;white-space:nowrap;font-size:14px;padding:1px 12px}
+header.home{display:flex;flex-direction:column;align-items:center}
+.homehero{background:transparent;border:0;box-shadow:none;padding:0 4px;gap:4px}
+.homehero svg.stage{background:radial-gradient(ellipse 46% 22% at 50% 86%,#e9c493 0 96%,transparent 100%)}
+.homehero .homeact{display:flex;align-items:center;gap:10px;justify-content:center}
+.homehero .mytag{font-family:var(--f-disp);background:#fff8ea;border:3px solid var(--ol);border-radius:999px;padding:6px 16px;color:var(--ink);font-size:16px}
+.homehero #lookBtn{width:auto;font-size:18px;padding:8px 16px}
+.peekrow .peek{text-decoration:none;border:2px solid var(--ol);background:#fff8ea;border-radius:12px;box-shadow:0 3px 0 var(--ol);display:inline-flex;align-items:center;gap:6px;font-family:var(--f-disp);padding:4px 12px}
+.peekrow .peek .bic{width:20px;height:20px;display:inline-flex}
+.peekrow .peek .bic svg{width:100%;height:100%}
+/* 舞台：紫色布幕＋木頭地板（首頁的小舞台除外） */
+.card:not(.homehero) svg.stage{background:
+  radial-gradient(circle at 12% 18%,#ffe27a 0 2px,transparent 3px) 0 0/40px 100%,
+  linear-gradient(180deg,#b9a3ee 0,#d9c9fb 62%,#e2b27a 62%,#d49a5c 100%);
+  border-radius:14px;box-shadow:inset 0 0 0 3px var(--ol),inset 13px 0 0 #e0564a,inset -13px 0 0 #e0564a}
+</style>
 </head>
 <body>
 <div class="statusband" aria-hidden="true"></div><div class="footband" aria-hidden="true"></div>
@@ -726,7 +804,7 @@ try{
 </script>
 <script>
 const app=document.getElementById('app');
-const APP_VERSION='2026.11.11-1';
+const APP_VERSION='2026.11.30-1';
 /* 房間資料格式的版本：資料結構沒變就不要動它，新舊版手機才能同房。ROOM_MIN 以前的房間格式不確定，不接。 */
 const ROOM_VER='2026.11.05-6', ROOM_MIN='2026.11.03-2';
 const MAXP=8, CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -868,7 +946,7 @@ let installEv=null;
 const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){return false;}};
 const INAPP=/\bLine\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger/i.test(navigator.userAgent);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;});
-const roomHead=(help,sub,links)=>`<header class="roomhead"><div class="titlerow"><h1>幾A幾B</h1><button class="helpbtn" type="button" data-help="${help}" aria-label="這一頁怎麼玩">？</button>${musBtn()}</div><div class="codebox"><span class="lbl">邀請碼</span><b>${esc(code)}</b><button class="peek" id="copyCode">分享</button></div><div class="subrow"><p class="sub">${sub}</p>${links}</div></header>`;
+const roomHead=(help,sub,links)=>`<header class="roomhead"><div class="titlerow"><h1 aria-label="幾A幾B">幾<span class="la">A</span>幾<span class="lb">B</span></h1><button class="helpbtn" type="button" data-help="${help}" aria-label="這一頁怎麼玩">？</button>${musBtn()}</div><div class="codebox"><span class="lbl">邀請碼</span><b>${esc(code)}</b><button class="peek" id="copyCode">分享</button></div><div class="subrow"><p class="sub">${sub}</p>${links}</div></header>`;
 /* 電腦版：有角色場景的畫面分兩欄，左邊場景固定不捲走、右邊打字 */
 const wideNow=()=>innerWidth>=740||(innerWidth>=620&&innerHeight<480); let wasWide=wideNow();
 function twoCol(){if(!wideNow()||!app.querySelector(':scope>.card svg.stage:not(.one)'))return;
@@ -908,7 +986,7 @@ function render(){
   if(!code){
     const pre=((location.hash||'').replace('#','')||new URLSearchParams(location.search).get('room')||'').toUpperCase();
     const subPage=nick.trim()&&!homeEdit&&(homeStep==='join'||homeStep==='solo');
-    h=`<header><div class="titlerow"><h1>${subPage?(homeStep==='join'?'加入房間':'邊緣人模式'):'猜數字：幾A幾B'}</h1><button class="helpbtn" type="button" data-help="${homeStep==='join'?'friends':homeStep==='solo'?'solo':'rule'}" aria-label="說明">？</button></div>${subPage?'':'<p class="sub">猜數字比快，你還要猜多久？</p>'}</header>`+h+
+    h=(subPage?`<header><div class="titlerow"><h1>${homeStep==='join'?'加入房間':'邊緣人模式'}</h1><button class="helpbtn" type="button" data-help="${homeStep==='join'?'friends':'solo'}" aria-label="說明">？</button></div></header>`:`<header class="home"><div class="titlerow"><h1 class="logo" aria-label="猜數字：幾A幾B"><span class="dec" style="left:-34px;top:-2px;transform:rotate(-18deg)">${pxIcon(PX_CROWN,{B:'#4aa3ff',R:'#e04a4a',Y:'#ffd23f',y:'#c9971c'})}</span><span class="dec sm" style="right:-26px;top:44px">${pxSvg('star',18)}</span><span class="dec sm" style="right:-40px;top:24px">${pxSvg('star',12)}</span><span class="l1">猜數字：</span><span class="l2">幾<span class="la">A</span>幾<span class="lb">B</span></span></h1><button class="helpbtn" type="button" data-help="rule" aria-label="說明">？</button></div><p class="ribbon">猜數字比快，你還要猜多久？</p></header>`)+h+
     (()=>{
       /* 邀請連結的代碼只帶入一次，之後照使用者打的字；網址也清掉，重畫或下次打開才不會又變回舊代碼 */
       if(!homePre&&/^[A-Z0-9]{4}$/.test(pre)){homePre=true;homeStep='join';joinCode=pre;try{history.replaceState(null,'',location.pathname);}catch(e){}}
@@ -916,9 +994,10 @@ function render(){
       if(!nick.trim()||homeEdit) return `<div class="card namecard"><label for="nick"><h2>你叫什麼名字？</h2></label><input type="text" id="nick" maxlength="8" value="${esc(nick)}" placeholder="輸入暱稱，最多 8 個字" autocomplete="off"><button class="btn" id="nickOk">確定</button><p class="err" id="nickErr"></p></div>`;
       if(homeStep==='join') return `<div class="card"><input type="text" id="codeIn" maxlength="4" value="${esc(joinCode)}" placeholder="輸入邀請碼" aria-label="4 碼邀請碼" autocapitalize="characters" autocomplete="off"><button class="btn blue" id="joinBtn" ${busy||!db?'disabled':''}>加入</button><button class="peek" id="watchBtn" ${busy||!db?'disabled':''}>只想看，進去觀戰</button></div>${err}${back}`;
       if(homeStep==='solo') return soloBackCard()+soloCard()+back;
-      return `<div class="card">${stageSVG([{id:'home',name:nick,look:myLook(),self:true,noyou:true}])}<div class="row homeact"><button class="btn" id="lookBtn">編輯角色</button></div></div>
+      const bic=k=>`<span class="bic">${pxIcon(PX_UI[k][0],PX_UI[k][1])}</span>`;
+      return `<div class="card homehero">${stageSVG([{id:'home',name:nick,look:myLook(),self:true,noyou:true}])}<div class="row homeact"><span class="mytag">我的角色</span><button class="btn" id="lookBtn">${bic('pen')}編輯角色</button></div></div>
       ${soloBackCard()}${ls.get('ab_room')&&db?`<div class="card back"><div style="flex:1 1 auto;min-width:0"><span class="lbl">你剛剛在房間</span><b class="secret" style="display:block">${esc(ls.get('ab_room'))}</b></div><button class="btn" id="backRoom" style="width:auto;padding:12px 18px">回到房間</button></div>`:''}
-      <div class="homemenu"><button class="btn" id="create" ${busy||!db?'disabled':''}>${db?'開新房間':'連線中…'}</button><button class="btn" id="goJoin">加入房間</button><button class="btn" id="goSolo">邊緣人模式</button></div>${err}${INAPP?`<p class="rules" style="text-align:center">你現在是在 App 裡面開的網頁，可以直接玩。想加到主畫面，請改用 Safari 或 Chrome 開啟。</p>`:''}<div class="peekrow">${isStandalone()?'':'<button class="peek" id="installBtn">加到主畫面</button>'}${fbOpen?'':'<button class="peek" id="fbOpen">意見回饋</button>'}</div>${fbOpen?fbCard():''}${footer()}`;
+      <div class="homemenu"><button class="btn" id="create" ${busy||!db?'disabled':''}>${bic('doorplus')}${db?'開新房間':'連線中…'}</button><button class="btn" id="goJoin">${bic('doorin')}加入房間</button><button class="btn" id="goSolo"><span class="bic">${headSVG(myLook())}</span>邊緣人模式</button></div>${err}${INAPP?`<p class="rules" style="text-align:center">你現在是在 App 裡面開的網頁，可以直接玩。想加到主畫面，請改用 Safari 或 Chrome 開啟。</p>`:''}<div class="peekrow">${isStandalone()?'':`<button class="peek" id="installBtn">${bic('house')}加到主畫面</button>`}${fbOpen?'':`<button class="peek" id="fbOpen">${bic('mail')}意見回饋</button>`}</div>${fbOpen?fbCard():''}${footer()}`;
     })();
     paint(h); sideUI(false,false); return;
   }
@@ -1844,6 +1923,10 @@ function pxIcon(rows,pal){const M=pxPut(new Map(),rows,pal),O=pxOutline(M),bx=px
   return `<svg viewBox="${bx.x0} ${bx.y0} ${bx.x1-bx.x0+1} ${bx.y1-bx.y0+1}" shape-rendering="crispEdges" aria-hidden="true">${pxPaths(O)}${pxPaths(M)}</svg>`;}
 const PX_GHOST=[".....WWWWWW.....","...WWWWWWWWWW...","..WWWWWWWWWWWW..",".WWWWWWWWWWWWWW.",".WWWWWWWWWWWWWW.",".WWWKKWWWWKKWWW.",".WWWKKWWWWKKWWW.",".WWWKKWWWWKKWWW.","WWCWWWWWWWWWWCWW","WWWWWWWKKWWWWWWW",".WWWWWWKKWWWWWW.",".WWWWWWKKWWWWWW.",".wWWWWWWWWWWWWw.",".wwWWWWWWWWWWww.",".wwwWWWwwWWWwww.",".ww.wwwwwwwwwww.",".w...ww..ww..ww."];
 const PX_UI={
+ doorplus:[["DDDDDDD.......","DWWWWWD.......","DWWWWWD.......","DWWWWWD...GG..","DWWWYWD...GG..","DWWWWWD.GGGGGG","DWWWWWD.GGGGGG","DWWWWWD...GG..","DWWWWWD...GG..","DDDDDDD......."],{D:'#8a5a34',W:'#c98a52',Y:'#ffd34d',G:'#4cc35a'}],
+ doorin:[["......DDDDDDD","......DWWWWWD","...A..DWWWWWD","...AA.DWWWWWD","AAAAAADWYWWWD","AAAAAADWWWWWD","...AA.DWWWWWD","...A..DWWWWWD","......DWWWWWD","......DDDDDDD"],{D:'#8a5a34',W:'#c98a52',Y:'#ffd34d',A:'#4aa3ff'}],
+ house:[[".....RR.....","....RRRR....","...RRRRRR...","..RRRRRRRR..",".RRRRRRRRRR.","RRRRRRRRRRRR",".WWWWWWWWWW.",".WBBWWWDDWW.",".WBBWWWDDWW.",".WWWWWWDDWW."],{R:'#e04a4a',W:'#fff1d6',B:'#6ab0ff',D:'#8a5a34'}],
+ mail:[["WWWWWWWWWWWW","WLWWWWWWWWLW","WWLWWWWWWLWW","WWWLWWWWLWWW","WWWWLRRLWWWW","WWWWWRRWWWWW","WWWWWWWWWWWW","WWWWWWWWWWWW"],{W:'#fffdf5',L:'#8f74d8',R:'#e04a4a'}],
  dice:[["WWWWWWWWWW","WKKWWWWWWW","WKKWWWWWWW","WWWWWWWWWW","WWWWKKWWWW","WWWWKKWWWW","WWWWWWWWWW","WWWWWWWKKW","WWWWWWWKKW","WWWWWWWWWW"],{W:'#ffffff',K:'#1d3a6b'}],
  note:[["WWWWWWWWWW","WLLLLLLLLW","WWWWWWWWWW","WLLLLLLLLW","WWWWWWWWWW","WLLLLLWWWW","WWWWWWWWWW","WWWWWWWWWW"],{W:'#fff8e1',L:'#7a8aa0'}],
  bulb:[["...YYYY...","..YYYYYY..",".YYWYYYYY.",".YYWYYYYY.",".YYYYYYYY.","..YYYYYY..","...YYYY...","...GGGG...","...GGGG...","....GG...."],{Y:'#ffd34d',W:'#fff4c2',G:'#8d939c'}],
