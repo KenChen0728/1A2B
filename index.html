@@ -368,7 +368,8 @@ textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--li
 .seatb .go{margin-left:auto;font-family:var(--f-disp);font-size:16px;color:var(--ink);white-space:nowrap}
 #posM{padding-inline:16px}
 .angelcard{position:fixed;left:50%;top:calc(12px + var(--safe-top));transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:65;display:flex;gap:10px;align-items:flex-start;background:#fffaf0;color:#1b2331;border:2px solid #ffd34d;border-radius:18px;padding:12px 40px 12px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:angelin .5s cubic-bezier(.2,.8,.3,1.2)}
-.angelcard .aimg{flex:0 0 52px}.angelcard .aimg svg{width:52px;height:auto;display:block}
+/* 12/01：卡片寬度含內距（原本 content-box 會比畫面寬、左邊被切）；小天使上下飄要留邊 */
+.angelcard{box-sizing:border-box}.angelcard .aimg{flex:0 0 56px;padding:4px 2px 0}.angelcard .aimg svg{width:52px;height:auto;display:block}
 .angelcard .lbl{color:#9a7b16}.angelcard p{margin:4px 0 0;font-size:15px;line-height:1.6}
 .angelcard .aclose{position:absolute;right:2px;top:2px;border:0;background:transparent;font-size:18px;color:#7a6a3a;width:44px;height:44px;cursor:pointer}
 @keyframes angelin{from{opacity:0;transform:translate(-50%,-30px) scale(.9)}}
@@ -744,6 +745,33 @@ svg.podium .nplate{pointer-events:none}
 @media (max-height:700px){.podium{max-height:200px}}
 /* 小手機的大廳：舞台不壓扁（8 人時角色要點得到），下面的模式和規則可以往下滑 */
 @media (max-height:700px){.card svg.stage.lob{max-height:172px}}
+
+/* ===== 12/01 最後介面精修（對照 ChatGPT 最初設計稿）===== */
+/* 首頁 logo：紫色潑墨底、字放大 */
+header.home h1.logo{isolation:isolate;padding:0 22px}
+header.home h1.logo::before{content:'';position:absolute;inset:-6px -8px -4px;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 20%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%233b2f4a%22 d=%22M4 3h8v-2h10v1h8v-1h8v2h5v3h3v6h-2v3h-4v3h-2v-2h-6v2h-3v-2h-9v3h-3v-3h-7v1h-3v-3h-3v-4h-2v-5h2v-2h2z%22/%3E%3Cpath fill=%22%237b4fc4%22 d=%22M5 4h8v-2h8v1h8v-1h8v2h5v3h3v4h-2v3h-4v3h-1v-2h-7v2h-2v-2h-10v3h-1v-3h-8v1h-1v-3h-3v-4h-2v-3h2v-2h2z%22/%3E%3Cpath fill=%22%239a6ee0%22 d=%22M8 5h6v-1h6v1h8v-1h6v2h-26z%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* 房間、遊戲畫面標題列上方的派對彩旗（純裝飾，不佔版面） */
+header:not(.home){background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 10%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%233b2f4a%22 d=%22M0 1h40v1h-40z%22/%3E%3Cpath fill=%22%23ff5a4a%22 d=%22M1 2h8v2h-1v2h-2v2h-2v-2h-2v-2h-1z%22/%3E%3Cpath fill=%22%23ffd23f%22 d=%22M11 2h8v2h-1v2h-2v2h-2v-2h-2v-2h-1z%22/%3E%3Cpath fill=%22%234aa3ff%22 d=%22M21 2h8v2h-1v2h-2v2h-2v-2h-2v-2h-1z%22/%3E%3Cpath fill=%22%234cc35a%22 d=%22M31 2h8v2h-1v2h-2v2h-2v-2h-2v-2h-1z%22/%3E%3C/svg%3E") repeat-x 0 0/48px 12px}
+/* 房間代碼：實線粗框白底 */
+.codebox{border:0;box-shadow:0 0 0 3px var(--ol),0 4px 0 3px var(--ol);background:#fff;border-radius:12px}
+/* 確定鍵加打勾 */
+.pad [data-k="ok"]::before{content:'';display:inline-block;width:.8em;height:.62em;margin-right:.25em;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 9 7%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%23fff%22 d=%22M7 0h2v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h2v1h1v1h1v-1h1v-1h1v-1h1z%22/%3E%3C/svg%3E") center/contain no-repeat;vertical-align:.02em}
+/* 編輯角色：完成改綠色打勾；隨機、備份改成有框的小按鈕 */
+.lookbtns [data-lk="ok"]{background:#4cc35a}
+.lookbtns [data-lk="ok"]::before{content:'';display:inline-block;width:.8em;height:.62em;margin-right:.3em;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 9 7%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%23fff%22 d=%22M7 0h2v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h2v1h1v1h1v-1h1v-1h1v-1h1z%22/%3E%3C/svg%3E") center/contain no-repeat}
+.lookbtns .peek{text-decoration:none;border:2px solid var(--ol);border-radius:12px;background:#fff8ea;box-shadow:0 3px 0 var(--ol);padding:8px 10px;display:inline-flex;align-items:center;gap:4px;color:var(--ink)}
+/* 結算標題：慶祝彩帶＋紙花 */
+.card.res h1{display:inline-block;position:relative;padding:0 18px 2px;margin-block:0 4px;line-height:1.15;color:#fff;background:#8f5fd8;border-radius:12px;box-shadow:0 0 0 3px var(--ol),0 4px 0 3px var(--ol);text-shadow:-2px 0 var(--ol),2px 0 var(--ol),0 -2px var(--ol),0 2px var(--ol)}
+.card.res.win h1{background:#ffd23f;color:#fff}
+@media (max-height:700px){.card.res h1{margin-block:0;padding-bottom:0}.card.res{background-size:100% 34px}}
+.card.res{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 40%22 shape-rendering=%22crispEdges%22%3E%3Crect x=%224%22 y=%226%22 width=%223%22 height=%223%22 fill=%22%23ff5a4a%22/%3E%3Crect x=%2218%22 y=%2226%22 width=%223%22 height=%223%22 fill=%22%234aa3ff%22/%3E%3Crect x=%2230%22 y=%224%22 width=%222%22 height=%224%22 fill=%22%23ffd23f%22/%3E%3Crect x=%2246%22 y=%2230%22 width=%223%22 height=%222%22 fill=%22%234cc35a%22/%3E%3Crect x=%2262%22 y=%228%22 width=%223%22 height=%223%22 fill=%22%23ff8fb0%22/%3E%3Crect x=%2278%22 y=%2228%22 width=%222%22 height=%224%22 fill=%22%23ffd23f%22/%3E%3Crect x=%2292%22 y=%226%22 width=%223%22 height=%223%22 fill=%22%234aa3ff%22/%3E%3Crect x=%22108%22 y=%2224%22 width=%223%22 height=%223%22 fill=%22%23ff5a4a%22/%3E%3Crect x=%22114%22 y=%224%22 width=%222%22 height=%222%22 fill=%22%234cc35a%22/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:100% 46px;background-position:0 6px}
+/* VS 開場：中間金色爆炸、上方閃電、左紅右藍 */
+#vsM{background:linear-gradient(105deg,rgba(232,54,74,.28) 0 47%,transparent 47% 53%,rgba(47,134,230,.3) 53%),radial-gradient(circle at 50% 38%,#7653c9 0,#3a2470 55%,#22164a 100%)!important}
+.vsx{position:relative;z-index:0}
+.vsx::before{content:'';position:absolute;left:50%;top:50%;width:170px;height:170px;transform:translate(-50%,-50%);z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-50 -50 100 100%22%3E%3Cpolygon fill=%22%23ff8a3c%22 points=%220,-50 9,-24 33,-38 22,-12 48,-10 25,4 44,22 18,20 22,46 4,26 -12,48 -14,22 -40,32 -26,8 -50,-4 -24,-12 -36,-36 -12,-24%22/%3E%3Cpolygon fill=%22%23ffd34d%22 points=%220,-36 7,-17 24,-27 16,-8 34,-6 18,4 31,17 12,14 15,33 2,19 -9,34 -10,16 -28,23 -18,6 -35,-3 -17,-9 -25,-26 -8,-17%22/%3E%3Ccircle r=%2210%22 fill=%22%23fff4c2%22/%3E%3C/svg%3E") center/contain no-repeat}
+#vsM::before,#vsM::after{content:'';position:absolute;top:4%;width:46px;height:92px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 40%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231d1524%22 d=%22M9 0h10l-5 14h6l-16 26 4-18h-6z%22/%3E%3Cpath fill=%22%23ffe066%22 d=%22M10 2h6l-5 13h6l-11 19 3-14h-6z%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+#vsM::before{left:30%;transform:rotate(-14deg)}#vsM::after{right:30%;transform:scaleX(-1) rotate(-14deg)}
+@media (prefers-reduced-motion:reduce){#vsM::before,#vsM::after{display:none}}
 </style>
 </head>
 <body>
@@ -823,7 +851,7 @@ try{
 </script>
 <script>
 const app=document.getElementById('app');
-const APP_VERSION='2026.12.01-5';
+const APP_VERSION='2026.12.01-6';
 /* 房間資料格式的版本：資料結構沒變就不要動它，新舊版手機才能同房。ROOM_MIN 以前的房間格式不確定，不接。 */
 const ROOM_VER='2026.11.05-6', ROOM_MIN='2026.11.03-2';
 const MAXP=8, CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -2319,7 +2347,11 @@ function stageSVG(list,opt){opt=opt||{};
     pl+=namePlate(q.x,q.feet+(back?9:11),p.name,{st,me:isMe&&!p.noyou&&n>1,fs:back?8.5:n>4?9:10,max:back?3:n>4?4:6,title:true});});
   /* 舞台背景（首頁除外）：地板後緣在最後排腳底上面 14 格 */
   const bg=list.length===1&&list[0].id==='home'?'':stageBg(L.W,0,L.H,Math.min(...L.P.map(q=>q.feet))-20*PXS/3);
-  return `<svg class="stage${bg?' stbg':''}${opt.lob&&n>4?' lob':''}" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="玩家角色">${bg}${out}${pl}</svg>`;
+  /* 首頁小舞台兩側的草叢小花（12/01 精修，照首頁設計稿；純裝飾） */
+  const bush=['.....GG.....GG....','...GGgGG..GGgGGG..','..GGgGGGGGGGgGGGG.','.GGGGGGgGGGGGGGgGG','GGgGGGGGGGgGGGGGGG','GGGGGgGGGGGGGGgGGG','.GGGGGGGGGGGGGGGG.'],
+    flw=['.P.','PYP','.P.','.g.'],dec=bg?'':pxGr(bush,{G:'#5fb85a',g:'#3f8f45'},40,L.H-26,3.6)+pxGr(bush,{G:'#5fb85a',g:'#3f8f45'},L.W-40,L.H-26,3.6,'','',true)
+      +pxGr(flw,{P:'#ff8fb0',Y:'#ffd34d',g:'#3f8f45'},20,L.H-44,3.2)+pxGr(flw,{P:'#fff1a8',Y:'#ff8a3c',g:'#3f8f45'},62,L.H-40,3)+pxGr(flw,{P:'#8fc8ff',Y:'#ffd34d',g:'#3f8f45'},L.W-20,L.H-44,3.2)+pxGr(flw,{P:'#ff8fb0',Y:'#ffd34d',g:'#3f8f45'},L.W-62,L.H-40,3);
+  return `<svg class="stage${bg?' stbg':''}${opt.lob&&n>4?' lob':''}" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="玩家角色">${bg}${dec}${out}${pl}</svg>`;
 }
 /* 結算（11/30 選 C）：舞台背景＋金色頒獎台（星星麥穗）站贏家、名字布條在台面前緣；輸家用敗北姿勢（正面撲倒為主，兩側斜向側倒、前排無力坐倒），頭頂暈眩星星，允許局部重疊
    [x, 貼地位置（相對 ground）, 姿勢, 左右翻]；魔王輸了暫時沿用舊的倒地圖 */
@@ -2330,11 +2362,15 @@ const LOSE_FX=['dizzy','splat','bump','dizzy','none','splat','bump'];
 function scene(ws,ls,line,label,opt){ opt=opt||{};
   const W=360, ground=246, big=ls.length<=2, u=PXS/3, SL=big?LOSE_BIG:LOSE_SLOTS;
   /* 頒獎台寬度先算好：前排坐倒的人放在台子左右外側（贏家多、台子變寬時跟著往外） */
-  const pwc=Math.min(212,Math.max(72,Math.round((64*ws.length+34)/u))), pw=pwc*u, side=Math.min(150,pw/2+24);
+  const pwc=Math.min(212,Math.max(72,Math.round((56*ws.length+34)/u))), pw=pwc*u, side=Math.min(150,pw/2+24);
   let gs='', pl='';
   ls.map((p,i)=>({p,i,sl:SL[i%SL.length],lap:Math.floor(i/SL.length)}))
     .sort((a,b)=>a.sl[1]-b.sl[1])
-    .forEach(({p,i,sl,lap})=>{const x0=sl[0]==='L'?W/2-side:sl[0]==='R'?W/2+side:sl[0],x=x0+(lap?(x0<180?18:-18):0),yb=ground+sl[1]-lap*6;
+    .forEach(({p,i,sl,lap})=>{let x0=sl[0]==='L'?W/2-side:sl[0]==='R'?W/2+side:sl[0],dy=sl[1];
+      /* 輸 1～2 人（12/01）：依倒地圖實際寬度放在頒獎台旁邊的空地；放不下就貼舞台邊、移到前排，不縮小 */
+      if(big){const s0=.8,bw=(p.prop?(PXBD[p.prop]?PXBD[p.prop].w:60):(()=>{const P=px48Pose({look:p.look},sl[2]);return P.x1-P.x0+1;})())*u*s0,sp=(W-pw)/2,L0=sl[0]<180;
+        const cx=sp/2,xin=sp-bw/2-4,xo=bw/2+4;let xx=Math.max(xo,Math.min(cx,xin));if(bw>sp-8){xx=xo;dy=-6;}x0=L0?xx:W-xx;}
+      const x=x0+(lap?(x0<180?18:-18):0),yb=ground+dy-lap*6;
       if(!p.prop&&px48Use({look:p.look}))gs+=svgPose(x,yb,{look:p.look,who:p.who,gave:p.gave},sl[2],big?.8:ls.length>4?.58:.66,!!sl[3],i,LOSE_FX[i%LOSE_FX.length]);
       else if(p.prop&&PXBD[p.prop])gs+=svgBossDown(x,yb,p.prop,big?.8:ls.length>4?.58:.66,!!sl[3],i,LOSE_FX[i%LOSE_FX.length]==='bump'?'bump':'dizzy',p.who);
       else gs+=svgLying(x,yb-14,'',p.color,!!sl[3],i,p.gave,p.prop,p.look,p.who,big?4:3,true);
@@ -3634,7 +3670,7 @@ function renderSolo(){
     const pic=!duel?'':r==='win'?scene([{who:'p:you',name:'你',color:'#f2b544',look:myLook()}],[{who:'p:boss',name:vil.n,color:vil.c,prop:vil.p}],vil.back,'你踩在'+vil.n+'身上',{ai:'p:boss|p:you'})
       :r==='tie'?scene([{name:'你',color:'#f2b544',look:myLook()},{name:vil.n,color:vil.c,boss:true,prop:vil.p}],[],'下一局分勝負','平手')
       :scene([{who:'p:boss',tg:true,name:vil.n,color:vil.c,boss:true,prop:vil.p}],[{who:'p:you',name:'你',color:'#f2b544',look:myLook()}],vil.says2,vil.n+'踩在你身上')+podBar();
-    h+=`<div class="card center" style="padding-block:24px"><h1>${title}</h1><p class="hand">${sub}${used?`（用了 ${used} 次提示）`:''}，花了 ${fmtTime(s.end-s.start)}</p>${pic}
+    h+=`<div class="card center res${r==='win'?' win':''}" style="padding-block:24px"><h1>${title}</h1><p class="hand">${sub}${used?`（用了 ${used} 次提示）`:''}，花了 ${fmtTime(s.end-s.start)}</p>${pic}
       <div class="reveal" style="width:100%"><div><span class="sub">${duel?esc(vil.n)+'的題目':'答案'}</span><b>${esc(s.secret)}</b></div>${duel?`<div><span class="sub">你的題目</span><b>${esc(s.mine)}</b></div>`:''}</div></div>
       <div class="row"><button class="btn ghost" id="rpBtn">看復盤</button><button class="btn" id="soloAgain">再玩一局</button></div>`;
   }
