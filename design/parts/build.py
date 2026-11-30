@@ -191,7 +191,7 @@ def acc_layer(k):
     skin=(r>200)&(g>140)&(b>100)&(r-b<120)&(r-b>25); teal=(g>r+20)&(g>=b-10)
     accpx=p[(sat>45)&~skin&~brown(p)&~teal&(L_>=70)]
     pal=dict(BASEPAL); pal.update(hair_shades(c,cy-0.3*s*SP)); pal['e']='#f4f2ee'
-    if k!='glasses' and len(accpx):
+    if k not in ('glasses','a_glasses') and len(accpx):
         cen,_=kmeans2(accpx,4,minit='++',seed=2); cen=cen[np.argsort(-cen.mean(1))]
         for i,k2 in enumerate('abcd'): pal[k2]='#%02x%02x%02x'%tuple(int(min(255,max(0,v))) for v in cen[i])
     del pal['.']; pal['.']='#ffffff'
@@ -200,7 +200,7 @@ def acc_layer(k):
         for x in range(W):
             if G[y][x]=='Z': G[y][x]='e'
     L={}
-    if k=='glasses':
+    if k in ('glasses','a_glasses'):
         for y in range(int(EY)-5,int(EY)+5):
             for x in range(9+PL,42+PL):
                 if G[y][x]=='X' and M[y][x]!='X': L[(x,y)]='X'
@@ -248,3 +248,150 @@ def compose(hair='short',face='smile',acc=None,recolor=None):
         pal.update({'A'+k:v for k,v in ap.items()})
     if recolor: pal.update(recolor)
     return G,pal
+EXPAL.update({'j':'#f7d23e','J':'#c9961e'})
+def face_layer(k):
+    if k=='f_normal': G,_=pix('f_normal',EXPAL)
+    else: G,_=pix(k,EXPAL,how='shift',base='f_normal')
+    L={}
+    for (x,y) in FI:
+        c=G[y][x]
+        L[(x,y)]=c if c in 'XZmkwurCvjR' else ('s' if M[y][x]=='s' else 'S')
+    for y in range(0,46+PT):
+        for x in range(W):
+            if (x,y) in FI: continue
+            c=G[y][x]
+            if c in 'wurRjJ' or (c=='Z' and y<30+PT and (x,y) not in F): L[(x,y)]=c
+    E={p:c for p,c in L.items() if c in 'wurRjJZ' and p not in FI}
+    Am=np.zeros((H,W),bool)
+    for (x,y) in E: Am[y,x]=True
+    lab,n=ndimage.label(Am,structure=np.ones((3,3))); sz=np.bincount(lab.ravel())
+    for (x,y) in E:
+        if sz[lab[y,x]]<4: del L[(x,y)]
+    E={p for p,c in L.items() if c in 'wurRjJZ' and p not in FI}
+    for (x,y) in list(E):      # 特效外圈補框：紅的用深紅、黃的用深黃、白的用黑
+        oc={'r':'R','j':'J','Z':'X','w':'u','u':'u'}.get(L[(x,y)])
+        if not oc or oc==L[(x,y)]: continue
+        for dx,dy in N4:
+            q=(x+dx,y+dy)
+            if q not in L and q not in F: L[q]=oc
+    return L,G
+def beard_layer(k):
+    G,pal=pix(k,hair=True); L={}
+    for y in range(int(EY)+3,41+PT):
+        for x in range(9+PL,42+PL):
+            if G[y][x] in HAIRC: L[(x,y)]=G[y][x]
+    for (x,y) in list(L):
+        for dx,dy in N8:
+            q=(x+dx,y+dy)
+            if q not in L and G[q[1]][q[0]]=='X' and M[q[1]][q[0]]!='X': L[q]='X'
+    Am=np.zeros((H,W),bool)
+    for (x,y) in L: Am[y,x]=True
+    lab,n=ndimage.label(Am,structure=np.ones((3,3))); sz=np.bincount(lab.ravel())
+    return {(x,y):c for (x,y),c in L.items() if sz[lab[y,x]]>=5}
+NECK={'a_ptie','a_bowtie','a_scarf'}
+def acc_layer(k):
+    L,pal=_al(k)
+    lim=52+PT if k in NECK else 40+PT
+    if k in NECK: L={p:c for p,c in L.items() if p[1]>=36+PT}
+    L={(x,y):c for (x,y),c in L.items() if y<=lim}
+    Am=np.zeros((H,W),bool)
+    for (x,y) in L: Am[y,x]=True
+    lab,n=ndimage.label(Am,structure=np.ones((3,3))); sz=np.bincount(lab.ravel())
+    return {(x,y):c for (x,y),c in L.items() if sz[lab[y,x]]>=(8 if k=='a_glasses' else 12)},pal
+HATS={'a_cap','a_beanie'}
+def compose(hair='master',face='normal',acc=None,beard=None,recolor=None):
+    G=[r[:] for r in M] if hair=='master' else base_head()
+    pal=dict(P); pal['.']='#ffffff'; pal.update(EXPAL); pal['Y']='#8fd8cf'
+    if face!='normal':
+        for (x,y),c in face_layer('f_'+face)[0].items(): G[y][x]=c
+    if hair not in ('master','none'):
+        for (x,y),c in hair_layer('h_'+hair)[0].items(): G[y][x]=c
+    if beard:
+        for (x,y),c in beard_layer('a_'+beard).items(): G[y][x]=c
+    if acc:
+        L,ap=acc_layer('a_'+acc)
+        if 'a_'+acc in HATS:
+            for x in range(W):
+                ys=[y for (xx,y) in L if xx==x]
+                if ys:
+                    for y in range(0,min(ys)): G[y][x]='.'
+            # 帽子上半部以上的頭髮（帽子兩旁翹出來的馬尾、包包頭）也擦掉
+            cy_=[y for (x,y) in L]; cut=min(cy_)+int(0.6*(max(cy_)-min(cy_)))
+            capx={x for (x,y) in L}
+            for y in range(0,cut):
+                for x in range(W):
+                    if x not in capx and (x,y) not in L and (x,y) not in F and G[y][x] in HAIRC+'XY': G[y][x]='.'
+        for (x,y),c in L.items(): G[y][x]=('A'+c) if c in 'abcde' else c
+        pal.update({'A'+k:v for k,v in ap.items()})
+    if recolor: pal.update(recolor)
+    return G,pal
+MPROP={k:sum(r.count(k) for r in M0) for k in HAIRC}; _mt=sum(MPROP.values())
+def renorm(L,k):
+    # 依母版的深淺比例重新分配 q/H/h/g（亮的格子給 g，暗的給 q）
+    c,cx,cy,s=align(k); px=grid_px(c,cx,cy,s)
+    cells=[p for p,v in L.items() if v in HAIRC]
+    def lv(p):
+        a=px.get(p); 
+        if a is None: return 0
+        b=a[brown(a)]; return (b if len(b) else a).mean()
+    cells.sort(key=lv); n=len(cells); i=0
+    for key in 'qHhg':
+        m=round(n*MPROP[key]/_mt) if key!='g' else n-i
+        for p in cells[i:i+m]: L[p]=key
+        i+=m
+    return L
+def hair_layer(k):
+    G,pal=pix(k,hair=True); L={}
+    for y in range(0,49+PT):
+        for x in range(W):
+            c=G[y][x]
+            if c in HAIRC or (c=='Y' and y<EY): L[(x,y)]=c
+            elif c=='X' and y<41+PT and any(n in HAIRC for n in nb(G,x,y,N8)) and (x,y) not in FI: L[(x,y)]='X'
+    # 肩膀以下只留和頭髮連著的；最後補外框
+    L=keep_main(L)
+    for (x,y),c in list(L.items()):
+        if y>=41+PT and c in HAIRC:
+            for dx,dy in N8:
+                q=(x+dx,y+dy)
+                if q not in L and 0<=q[0]<W and 0<=q[1]<H and (G[q[1]][q[0]] in '.X' or M[q[1]][q[0]] in 'LOolX'): L[q]='X'
+    return renorm(L,k),pal,G
+_fl=face_layer
+def face_layer(k):
+    L,G=_fl(k)
+    E={p:c for p,c in L.items() if c=='Z' and p not in FI}
+    Am=np.zeros((H,W),bool)
+    for (x,y) in E: Am[y,x]=True
+    lab,n=ndimage.label(Am,structure=np.ones((3,3))); sz=np.bincount(lab.ravel())
+    for (x,y) in E:
+        if sz[lab[y,x]]<6:
+            del L[(x,y)]
+            for dx,dy in N4:
+                q=(x+dx,y+dy)
+                if L.get(q)=='X' and q not in F and q not in FI: del L[q]
+    return L,G
+_pix=pix
+def pix(k,extra={},how='eyes',base=None,hair=False):
+    ex=dict(extra)
+    if k.startswith('f_'): ex.update({q:P[q] for q in HAIRC})   # 表情圖：頭髮亮色要先認成頭髮，不要被當成黃色特效
+    return _pix(k,ex,how,base,hair)
+_bl=beard_layer
+def beard_layer(k):
+    G,pal=pix(k,hair=True); L={}
+    for y in range(int(EY)+3,45+PT):
+        for x in range(9+PL,42+PL):
+            if G[y][x] in HAIRC: L[(x,y)]=G[y][x]
+    for (x,y) in list(L):
+        for dx,dy in N8:
+            q=(x+dx,y+dy)
+            if q not in L and G[q[1]][q[0]]=='X' and M[q[1]][q[0]]!='X': L[q]='X'
+    Am=np.zeros((H,W),bool)
+    for (x,y) in L: Am[y,x]=True
+    lab,n=ndimage.label(Am,structure=np.ones((3,3))); sz=np.bincount(lab.ravel())
+    L={(x,y):c for (x,y),c in L.items() if sz[lab[y,x]]>=5}
+    return renorm(L,k)
+def keep_main(L):
+    L={p:c for p,c in L.items() if not (p in FI and p[1]>EY-2)}
+    A=np.zeros((H,W),bool)
+    for (x,y) in L: A[y,x]=True
+    lab,n=ndimage.label(A,structure=np.ones((3,3))); sz=np.bincount(lab.ravel())
+    return {(x,y):c for (x,y),c in L.items() if sz[lab[y,x]]>=10}
