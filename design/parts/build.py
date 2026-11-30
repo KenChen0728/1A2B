@@ -300,11 +300,11 @@ def acc_layer(k):
     return {(x,y):c for (x,y),c in L.items() if sz[lab[y,x]]>=(8 if k=='a_glasses' else 12)},pal
 HATS={'a_cap','a_beanie'}
 def compose(hair='master',face='normal',acc=None,beard=None,recolor=None):
-    G=[r[:] for r in M] if hair=='master' else base_head()
+    G=[r[:] for r in M] if hair in ('master','fluffy') else base_head()
     pal=dict(P); pal['.']='#ffffff'; pal.update(EXPAL); pal['Y']='#8fd8cf'
     if face!='normal':
         for (x,y),c in face_layer('f_'+face)[0].items(): G[y][x]=c
-    if hair not in ('master','none'):
+    if hair not in ('master','fluffy','none'):
         for (x,y),c in hair_layer('h_'+hair)[0].items(): G[y][x]=c
     if beard:
         for (x,y),c in beard_layer('a_'+beard).items(): G[y][x]=c
@@ -395,3 +395,26 @@ def keep_main(L):
     for (x,y) in L: A[y,x]=True
     lab,n=ndimage.label(A,structure=np.ones((3,3))); sz=np.bincount(lab.ravel())
     return {(x,y):c for (x,y),c in L.items() if sz[lab[y,x]]>=10}
+HAIR14.append(('fluffy','蓬鬆短髮')) if ('fluffy','蓬鬆短髮') not in HAIR14 else None
+HAIR14.append(('babyhead','嬰兒頭')) if ('babyhead','嬰兒頭') not in HAIR14 else None
+def babyhead_layer():
+    # 嬰兒頭：光頭＋頭頂中央一根彎呆毛（取寶寶呆毛頭頂那一撮，移到光頭頭頂）
+    L,_,_=hair_layer('h_baby'); B=base_head()
+    top=min(y for y in range(H) for x in range(W) if B[y][x]=='X' and (x,y) not in F)
+    xs=[x for x in range(W) if B[top][x]=='X']; cxb=(min(xs)+max(xs))/2
+    rows={}
+    for (x,y),c in L.items(): rows.setdefault(y,[]).append(x)
+    ys=sorted(rows); last=ys[0]
+    for y in ys:
+        if len(rows[y])>12: break
+        last=y
+    curl={(x,y):c for (x,y),c in L.items() if y<=last}
+    stem=[x for (x,y) in curl if y==last]; dx=int(round(cxb-(min(stem)+max(stem))/2)); dy=top-last
+    out={(x+dx,y+dy):c for (x,y),c in curl.items()}
+    for (x,y),c in list(out.items()):      # 根部插進頭皮外框：外框那一格改成頭髮色
+        if y==top and c=='X' and B[y+1][x] in 'Ss': out[(x,y)]='H'
+    return out
+_hl2=hair_layer
+def hair_layer(k):
+    if k=='h_babyhead': return babyhead_layer(),{},None
+    return _hl2(k)
