@@ -1,0 +1,6 @@
+const {chromium,BASE,ctx,page,reset,name}=require('/home/claude/1a2b/tools/lib');
+const PROF='and360:360:640:0:0,se:375:647:0:0,line390:390:700:0:0,safari430:430:746:0:0,pwa375:375:762:0:34,and412:412:783:0:0,pwa393:393:793:0:34,pwa390:390:797:0:34,pwa402:402:810:0:34,pwa430:430:868:0:34,b402:402:874:0:0'.split(',').map(s=>{const a=s.split(':');return[a[0],+a[1],+a[2],+a[3],+a[4]];});
+const css=(t,b)=>`:root{--safe-top:${t}px!important;--safe-bot:${b}px!important}`;
+(async()=>{const b=await chromium.launch();for(const [nm,w,h,st,sb] of PROF){await reset();const c=await ctx(b,{vp:{width:w,height:h}});const p=await page(c);await p.addStyleTag({content:css(st,sb)});await name(p,'小明');await p.waitForTimeout(300);
+ const r=await p.evaluate(()=>{const de=document.documentElement;const sb=parseFloat(getComputedStyle(document.body).paddingBottom);const last=[...document.querySelectorAll('#app>*')].pop().getBoundingClientRect().bottom;const st=document.querySelector('.homehero svg.stage').getBoundingClientRect();return{over:de.scrollHeight-innerHeight,slack:Math.round(innerHeight-sb-last),stage:Math.round(st.height)};});
+ console.log(nm,w+'x'+h,JSON.stringify(r));await c.close();}await b.close();})();

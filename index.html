@@ -788,7 +788,6 @@ header:not(.home){background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.
 .chead h2.ht .htx{overflow:hidden;text-overflow:ellipsis}
 /* 輸入格：白色方塊，高螢幕再大一點 */
 .padbox:not(.setp) .slot{background:#fff;border-bottom:0;border-radius:10px;box-shadow:0 0 0 3px var(--ol),inset 0 -4px 0 #e8ddf6}
-@media (min-height:761px){.padbox:not(.setp) .slot{width:58px;height:45px;font-size:33px}}@media (min-height:820px){.padbox:not(.setp) .slot{height:52px;font-size:36px}}
 /* 編輯角色：標題彩帶、選中格黃框打勾 */
 .lookbox .dhead h2{flex:0 1 auto!important;display:inline-block;padding:2px 16px 3px;color:#fff;background:#7b4fc4;border-radius:10px;box-shadow:0 0 0 3px var(--ol),0 4px 0 3px var(--ol);font-family:var(--f-disp);text-shadow:-1.5px 0 var(--ol),1.5px 0 var(--ol),0 -1.5px var(--ol),0 1.5px var(--ol)}
 .lookbox .dhead{justify-content:space-between}
@@ -799,8 +798,56 @@ header:not(.home){background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.
 #create,#start{position:relative;overflow:visible}
 #create::before,#create::after,#start::before,#start::after{content:'';position:absolute;top:50%;width:16px;height:22px;margin-top:-11px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 16%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231d1524%22 d=%22M1 1h3v5h-3zM5 6h3v3h-3zM1 10h3v5h-3z%22/%3E%3Cpath fill=%22%23ffd34d%22 d=%22M2 2h1v3h-1zM6 7h1v1h-1zM2 11h1v3h-1z%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
 #create::before,#start::before{left:-13px;transform:scaleX(-1)}#create::after,#start::after{right:-13px}
-/* 高螢幕：首頁和結算的主標題放大約 12%（小手機不變） */
-@media (min-height:860px){header.home h1.logo{font-size:112%}.mres h1,.card.res h1{font-size:112%}}
+/* ===== 12/01 介面精修第三輪：依可用高度分配空間 ===== */
+/* --hu＝實際看得到的高度（扣掉上下安全區域）；--gx＝比 700 多出來的高度（0～120），用來放大元件，小手機都是 0 */
+:root{--hu:calc(100dvh - var(--safe-top) - var(--safe-bot));--gx:clamp(0px,calc(var(--hu) - 700px),120px)}
+/* 猜題：鍵盤固定在下方（拇指區），紀錄填滿中間；兩欄的寬螢幕不套用 */
+.wrap:has(>.card>.padbox:not(.setp)):not(:has(>.colL)){display:flex;flex-direction:column;box-sizing:border-box;min-height:var(--hu)}
+.wrap:not(:has(>.colL))>.card:has(>.padbox:not(.setp)){flex:1 1 auto;display:flex;flex-direction:column}
+.wrap:not(:has(>.colL))>.card>.padbox:not(.setp){margin-top:auto}
+.wrap:not(:has(>.colL))>.card:has(>.padbox:not(.setp))>.mine-h{flex:1 1 auto}
+/* 數字鍵：高螢幕放大，數字加粗（往右下各加粗 1 格再描白邊） */
+.pad button{text-shadow:1px 0 currentColor,0 1px currentColor,1px 1px currentColor,-1.5px 0 #fff,2.5px 0 #fff,0 -1.5px #fff,0 2.5px #fff,2.5px 2.5px #fff,-1.5px -1.5px #fff,2.5px -1.5px #fff,-1.5px 2.5px #fff}
+.pad .ok{text-shadow:1px 0 currentColor,0 1px currentColor,-1.5px 0 var(--ol),2.5px 0 var(--ol),0 -1.5px var(--ol),0 2.5px var(--ol)}
+@media (min-height:701px){
+ .padbox:not(.setp) .pad{gap:calc(8px + var(--gx)*.02)}
+ .padbox:not(.setp) .pad button{padding-block:calc(10px + var(--gx)*.04);font-size:calc(33px + var(--gx)*.04)}
+ .padbox:not(.setp) .pad .ok{font-size:calc(22px + var(--gx)*.02)}
+ .padbox:not(.setp) .slot{width:calc(54px + var(--gx)*.05);height:calc(44px + var(--gx)*.08);font-size:calc(32px + var(--gx)*.05)}
+}
+/* 首頁：logo 依高度放大、角色兩側派對裝飾、主按鈕字加粗 */
+header.home h1.logo .l1{font-size:calc(24px + var(--gx)*.12)}
+header.home h1.logo .l2{font-size:calc(36px + var(--gx)*.28)}
+@media (min-height:701px){.homehero svg.stage{max-height:max(116px,calc(var(--hu) - 594px - var(--gx)*.42))}}
+@media (max-height:700px){.homehero svg.stage{max-height:max(96px,calc(var(--hu) - 524px))}}
+.homehero{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 40%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231d1524%22 d=%22M1 5h1v1h-1zM1 21h1v1h-1zM1 22h1v1h-1zM1 23h1v1h-1zM2 4h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM2 21h1v1h-1zM2 23h1v1h-1zM3 3h1v1h-1zM3 8h1v1h-1zM3 21h1v1h-1zM3 23h1v1h-1zM3 32h1v1h-1zM4 2h1v1h-1zM4 7h1v1h-1zM4 21h1v1h-1zM4 22h1v1h-1zM4 23h1v1h-1zM4 31h1v1h-1zM4 33h1v1h-1zM4 34h1v1h-1zM5 3h1v1h-1zM5 8h1v1h-1zM5 30h1v1h-1zM5 35h1v1h-1zM6 4h1v1h-1zM6 6h1v1h-1zM6 7h1v1h-1zM6 11h1v1h-1zM6 12h1v1h-1zM6 13h1v1h-1zM6 14h1v1h-1zM6 29h1v1h-1zM6 34h1v1h-1zM7 5h1v1h-1zM7 11h1v1h-1zM7 14h1v1h-1zM7 30h1v1h-1zM7 35h1v1h-1zM8 11h1v1h-1zM8 12h1v1h-1zM8 13h1v1h-1zM8 14h1v1h-1zM8 31h1v1h-1zM8 33h1v1h-1zM8 34h1v1h-1zM9 32h1v1h-1zM11 3h1v1h-1zM11 4h1v1h-1zM11 5h1v1h-1zM11 35h1v1h-1zM11 36h1v1h-1zM11 37h1v1h-1zM11 38h1v1h-1zM12 3h1v1h-1zM12 5h1v1h-1zM12 35h1v1h-1zM12 38h1v1h-1zM13 3h1v1h-1zM13 5h1v1h-1zM13 18h1v1h-1zM13 35h1v1h-1zM13 36h1v1h-1zM13 37h1v1h-1zM13 38h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 17h1v1h-1zM14 19h1v1h-1zM14 20h1v1h-1zM15 16h1v1h-1zM15 21h1v1h-1zM16 15h1v1h-1zM16 20h1v1h-1zM16 25h1v1h-1zM16 26h1v1h-1zM16 27h1v1h-1zM17 16h1v1h-1zM17 21h1v1h-1zM17 25h1v1h-1zM17 27h1v1h-1zM17 28h1v1h-1zM18 17h1v1h-1zM18 19h1v1h-1zM18 20h1v1h-1zM18 25h1v1h-1zM18 26h1v1h-1zM18 28h1v1h-1zM19 18h1v1h-1zM19 26h1v1h-1zM19 27h1v1h-1zM19 28h1v1h-1z%22/%3E%3Cpath fill=%22%23ffd23f%22 d=%22M2 5h1v1h-1zM3 4h1v1h-1zM3 5h1v1h-1zM3 6h1v1h-1zM3 7h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM4 6h1v1h-1zM4 32h1v1h-1zM5 4h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM5 7h1v1h-1zM5 31h1v1h-1zM5 32h1v1h-1zM5 33h1v1h-1zM5 34h1v1h-1zM6 5h1v1h-1zM6 30h1v1h-1zM6 31h1v1h-1zM6 32h1v1h-1zM6 33h1v1h-1zM7 31h1v1h-1zM7 32h1v1h-1zM7 33h1v1h-1zM7 34h1v1h-1zM8 32h1v1h-1z%22/%3E%3Cpath fill=%22%23ff9ec7%22 d=%22M14 18h1v1h-1zM15 17h1v1h-1zM15 18h1v1h-1zM15 19h1v1h-1zM15 20h1v1h-1zM16 16h1v1h-1zM16 17h1v1h-1zM16 18h1v1h-1zM16 19h1v1h-1zM17 17h1v1h-1zM17 18h1v1h-1zM17 19h1v1h-1zM17 20h1v1h-1zM18 18h1v1h-1z%22/%3E%3Cpath fill=%22%23ff6b8a%22 d=%22M12 4h1v1h-1zM13 4h1v1h-1z%22/%3E%3Cpath fill=%22%234aa3ff%22 d=%22M7 12h1v1h-1zM7 13h1v1h-1z%22/%3E%3Cpath fill=%22%235fd06a%22 d=%22M17 26h1v1h-1zM18 27h1v1h-1z%22/%3E%3Cpath fill=%22%23ffb300%22 d=%22M2 22h1v1h-1zM3 22h1v1h-1z%22/%3E%3Cpath fill=%22%23b78cff%22 d=%22M12 36h1v1h-1zM12 37h1v1h-1z%22/%3E%3Cpath fill=%22%23fff6c8%22 d=%22M8 25h1v1h-1zM9 24h1v1h-1zM9 26h1v1h-1zM10 25h1v1h-1zM18 8h1v1h-1zM19 7h1v1h-1zM19 9h1v1h-1zM20 8h1v1h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M9 25h1v1h-1zM19 8h1v1h-1z%22/%3E%3C/svg%3E") left 2px top 2px/calc(44px + var(--gx)*.2) auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 40%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231d1524%22 d=%22M2 16h1v1h-1zM2 23h1v1h-1zM2 24h1v1h-1zM2 25h1v1h-1zM3 15h1v1h-1zM3 17h1v1h-1zM3 18h1v1h-1zM3 23h1v1h-1zM3 25h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM4 6h1v1h-1zM4 14h1v1h-1zM4 19h1v1h-1zM4 23h1v1h-1zM4 25h1v1h-1zM5 4h1v1h-1zM5 6h1v1h-1zM5 7h1v1h-1zM5 13h1v1h-1zM5 18h1v1h-1zM5 23h1v1h-1zM5 24h1v1h-1zM5 25h1v1h-1zM5 35h1v1h-1zM5 36h1v1h-1zM5 37h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 7h1v1h-1zM6 14h1v1h-1zM6 19h1v1h-1zM6 35h1v1h-1zM6 37h1v1h-1zM7 5h1v1h-1zM7 6h1v1h-1zM7 7h1v1h-1zM7 15h1v1h-1zM7 17h1v1h-1zM7 18h1v1h-1zM7 35h1v1h-1zM7 37h1v1h-1zM8 16h1v1h-1zM8 35h1v1h-1zM8 36h1v1h-1zM8 37h1v1h-1zM11 30h1v1h-1zM12 4h1v1h-1zM12 29h1v1h-1zM12 31h1v1h-1zM12 32h1v1h-1zM13 3h1v1h-1zM13 5h1v1h-1zM13 6h1v1h-1zM13 28h1v1h-1zM13 33h1v1h-1zM14 2h1v1h-1zM14 7h1v1h-1zM14 27h1v1h-1zM14 32h1v1h-1zM15 1h1v1h-1zM15 6h1v1h-1zM15 11h1v1h-1zM15 12h1v1h-1zM15 13h1v1h-1zM15 14h1v1h-1zM15 28h1v1h-1zM15 33h1v1h-1zM16 2h1v1h-1zM16 7h1v1h-1zM16 11h1v1h-1zM16 14h1v1h-1zM16 21h1v1h-1zM16 22h1v1h-1zM16 23h1v1h-1zM16 29h1v1h-1zM16 31h1v1h-1zM16 32h1v1h-1zM17 3h1v1h-1zM17 5h1v1h-1zM17 6h1v1h-1zM17 11h1v1h-1zM17 12h1v1h-1zM17 13h1v1h-1zM17 14h1v1h-1zM17 21h1v1h-1zM17 23h1v1h-1zM17 24h1v1h-1zM17 30h1v1h-1zM18 4h1v1h-1zM18 21h1v1h-1zM18 22h1v1h-1zM18 24h1v1h-1zM19 22h1v1h-1zM19 23h1v1h-1zM19 24h1v1h-1z%22/%3E%3Cpath fill=%22%23ffd23f%22 d=%22M3 16h1v1h-1zM4 15h1v1h-1zM4 16h1v1h-1zM4 17h1v1h-1zM4 18h1v1h-1zM5 14h1v1h-1zM5 15h1v1h-1zM5 16h1v1h-1zM5 17h1v1h-1zM6 15h1v1h-1zM6 16h1v1h-1zM6 17h1v1h-1zM6 18h1v1h-1zM7 16h1v1h-1zM13 4h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM15 2h1v1h-1zM15 3h1v1h-1zM15 4h1v1h-1zM15 5h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM16 6h1v1h-1zM17 4h1v1h-1z%22/%3E%3Cpath fill=%22%23ff9ec7%22 d=%22M12 30h1v1h-1zM13 29h1v1h-1zM13 30h1v1h-1zM13 31h1v1h-1zM13 32h1v1h-1zM14 28h1v1h-1zM14 29h1v1h-1zM14 30h1v1h-1zM14 31h1v1h-1zM15 29h1v1h-1zM15 30h1v1h-1zM15 31h1v1h-1zM15 32h1v1h-1zM16 30h1v1h-1z%22/%3E%3Cpath fill=%22%234aa3ff%22 d=%22M5 5h1v1h-1zM6 6h1v1h-1z%22/%3E%3Cpath fill=%22%23ff6b8a%22 d=%22M6 36h1v1h-1zM7 36h1v1h-1zM16 12h1v1h-1zM16 13h1v1h-1z%22/%3E%3Cpath fill=%22%235fd06a%22 d=%22M3 24h1v1h-1zM4 24h1v1h-1z%22/%3E%3Cpath fill=%22%23ffb300%22 d=%22M17 22h1v1h-1zM18 23h1v1h-1z%22/%3E%3Cpath fill=%22%23fff6c8%22 d=%22M1 9h1v1h-1zM2 8h1v1h-1zM2 10h1v1h-1zM3 9h1v1h-1zM9 22h1v1h-1zM10 21h1v1h-1zM10 23h1v1h-1zM11 22h1v1h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M2 9h1v1h-1zM10 22h1v1h-1z%22/%3E%3C/svg%3E") right 2px top 2px/calc(44px + var(--gx)*.2) auto no-repeat}
+@media (min-height:701px){.homemenu .btn{padding-block:calc(11px + var(--gx)*.03)}.homeact~.ver #verBtn,#app>.ver #verBtn{min-height:34px;padding-block:2px}}
+.homemenu .btn{font-size:calc(22px + var(--gx)*.03);text-shadow:1px 0 #fff,0 1px #fff,1px 1px #fff,-2px 0 var(--ol),3px 0 var(--ol),0 -2px var(--ol),0 3px var(--ol),-1.5px -1.5px var(--ol),2.5px -1.5px var(--ol),-1.5px 2.5px var(--ol),2.5px 2.5px var(--ol)}
+/* 大廳：模式、規則兩列（左邊標籤），規則一行放不下可以左右滑；舞台上方加高時取消高度上限 */
+.mrules{gap:8px}
+.mrules .mrow{display:flex;align-items:center;gap:8px}
+.mrules .mlab{flex:0 0 34px;font-family:var(--f-disp);font-size:13px;line-height:1.2;color:var(--ink);text-align:left}
+.mrules .mrow>.pks{flex:1 1 auto;min-width:0;margin:0}
+.mrules .pks.mode .pk{font-size:16px;gap:4px;padding-inline:4px;white-space:nowrap}.mrules .pks.mode .pk svg{width:22px;height:22px}
+@media (max-width:380px){.mrules .pks.mode .pk{font-size:14px}}
+.mrules .pwrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding:2px 10px 2px 2px}
+.mrules .pwrap::-webkit-scrollbar{display:none}
+.mrules .pchip{flex:0 0 auto;white-space:nowrap;font-size:13px;padding:3px 8px}
+.card svg.stage.lobx{max-height:none!important}
+/* 編輯角色：七個分頁一排（圖示＋字）、預覽依高度放大、隨機紫／備份藍／完成綠 */
+.looktabs.ltab7{grid-template-columns:repeat(7,1fr);gap:4px}
+.looktabs.ltab7 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0 4px;font-size:13px;line-height:1.1;font-family:var(--f-disp);font-weight:400;background:#ece3fb;border:0;box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol);color:var(--ink);border-radius:10px}
+.looktabs.ltab7 button[aria-pressed=true]{background:#ffd23f;color:var(--ol);box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol)}
+.looktabs.ltab7 .ltic{display:block;width:22px;height:16px}.looktabs.ltab7 .ltic svg{width:100%;height:100%}
+.lookpv svg{max-height:calc(160px + var(--gx)*.5)}
+.lookbtns .peek[data-lk="r"],.lookbtns .peek[data-lk="b"]{color:#fff;font-family:var(--f-disp);font-size:16px;text-shadow:-1.5px 0 var(--ol),1.5px 0 var(--ol),0 -1.5px var(--ol),0 1.5px var(--ol)}
+.lookbtns .peek[data-lk="r"]{background:#9a6ee0}.lookbtns .peek[data-lk="b"]{background:var(--blu)}
+/* 結算：名字長的獲勝標題字小一點、排名表小頭像、標題兩側紙花星星 */
+.mres h1{font-size:calc(34px + var(--gx)*.12)}.mres h1.lng{font-size:calc(26px + var(--gx)*.06)}
+.prow .rav{display:inline-grid;place-items:center;width:28px;height:28px;flex:0 0 28px;background:#fff8ea;border-radius:50%;box-shadow:0 0 0 2px var(--ol);overflow:hidden;margin-inline:2px 4px;vertical-align:middle}
+.prow .rav svg{width:26px;height:26px}
+.prow .pn{display:inline-flex;align-items:center}
+.mres{position:relative;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 40%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231d1524%22 d=%22M1 5h1v1h-1zM1 21h1v1h-1zM1 22h1v1h-1zM1 23h1v1h-1zM2 4h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM2 21h1v1h-1zM2 23h1v1h-1zM3 3h1v1h-1zM3 8h1v1h-1zM3 21h1v1h-1zM3 23h1v1h-1zM3 32h1v1h-1zM4 2h1v1h-1zM4 7h1v1h-1zM4 21h1v1h-1zM4 22h1v1h-1zM4 23h1v1h-1zM4 31h1v1h-1zM4 33h1v1h-1zM4 34h1v1h-1zM5 3h1v1h-1zM5 8h1v1h-1zM5 30h1v1h-1zM5 35h1v1h-1zM6 4h1v1h-1zM6 6h1v1h-1zM6 7h1v1h-1zM6 11h1v1h-1zM6 12h1v1h-1zM6 13h1v1h-1zM6 14h1v1h-1zM6 29h1v1h-1zM6 34h1v1h-1zM7 5h1v1h-1zM7 11h1v1h-1zM7 14h1v1h-1zM7 30h1v1h-1zM7 35h1v1h-1zM8 11h1v1h-1zM8 12h1v1h-1zM8 13h1v1h-1zM8 14h1v1h-1zM8 31h1v1h-1zM8 33h1v1h-1zM8 34h1v1h-1zM9 32h1v1h-1zM11 3h1v1h-1zM11 4h1v1h-1zM11 5h1v1h-1zM11 35h1v1h-1zM11 36h1v1h-1zM11 37h1v1h-1zM11 38h1v1h-1zM12 3h1v1h-1zM12 5h1v1h-1zM12 35h1v1h-1zM12 38h1v1h-1zM13 3h1v1h-1zM13 5h1v1h-1zM13 18h1v1h-1zM13 35h1v1h-1zM13 36h1v1h-1zM13 37h1v1h-1zM13 38h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 17h1v1h-1zM14 19h1v1h-1zM14 20h1v1h-1zM15 16h1v1h-1zM15 21h1v1h-1zM16 15h1v1h-1zM16 20h1v1h-1zM16 25h1v1h-1zM16 26h1v1h-1zM16 27h1v1h-1zM17 16h1v1h-1zM17 21h1v1h-1zM17 25h1v1h-1zM17 27h1v1h-1zM17 28h1v1h-1zM18 17h1v1h-1zM18 19h1v1h-1zM18 20h1v1h-1zM18 25h1v1h-1zM18 26h1v1h-1zM18 28h1v1h-1zM19 18h1v1h-1zM19 26h1v1h-1zM19 27h1v1h-1zM19 28h1v1h-1z%22/%3E%3Cpath fill=%22%23ffd23f%22 d=%22M2 5h1v1h-1zM3 4h1v1h-1zM3 5h1v1h-1zM3 6h1v1h-1zM3 7h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM4 6h1v1h-1zM4 32h1v1h-1zM5 4h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM5 7h1v1h-1zM5 31h1v1h-1zM5 32h1v1h-1zM5 33h1v1h-1zM5 34h1v1h-1zM6 5h1v1h-1zM6 30h1v1h-1zM6 31h1v1h-1zM6 32h1v1h-1zM6 33h1v1h-1zM7 31h1v1h-1zM7 32h1v1h-1zM7 33h1v1h-1zM7 34h1v1h-1zM8 32h1v1h-1z%22/%3E%3Cpath fill=%22%23ff9ec7%22 d=%22M14 18h1v1h-1zM15 17h1v1h-1zM15 18h1v1h-1zM15 19h1v1h-1zM15 20h1v1h-1zM16 16h1v1h-1zM16 17h1v1h-1zM16 18h1v1h-1zM16 19h1v1h-1zM17 17h1v1h-1zM17 18h1v1h-1zM17 19h1v1h-1zM17 20h1v1h-1zM18 18h1v1h-1z%22/%3E%3Cpath fill=%22%23ff6b8a%22 d=%22M12 4h1v1h-1zM13 4h1v1h-1z%22/%3E%3Cpath fill=%22%234aa3ff%22 d=%22M7 12h1v1h-1zM7 13h1v1h-1z%22/%3E%3Cpath fill=%22%235fd06a%22 d=%22M17 26h1v1h-1zM18 27h1v1h-1z%22/%3E%3Cpath fill=%22%23ffb300%22 d=%22M2 22h1v1h-1zM3 22h1v1h-1z%22/%3E%3Cpath fill=%22%23b78cff%22 d=%22M12 36h1v1h-1zM12 37h1v1h-1z%22/%3E%3Cpath fill=%22%23fff6c8%22 d=%22M8 25h1v1h-1zM9 24h1v1h-1zM9 26h1v1h-1zM10 25h1v1h-1zM18 8h1v1h-1zM19 7h1v1h-1zM19 9h1v1h-1zM20 8h1v1h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M9 25h1v1h-1zM19 8h1v1h-1z%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 40%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231d1524%22 d=%22M2 16h1v1h-1zM2 23h1v1h-1zM2 24h1v1h-1zM2 25h1v1h-1zM3 15h1v1h-1zM3 17h1v1h-1zM3 18h1v1h-1zM3 23h1v1h-1zM3 25h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM4 6h1v1h-1zM4 14h1v1h-1zM4 19h1v1h-1zM4 23h1v1h-1zM4 25h1v1h-1zM5 4h1v1h-1zM5 6h1v1h-1zM5 7h1v1h-1zM5 13h1v1h-1zM5 18h1v1h-1zM5 23h1v1h-1zM5 24h1v1h-1zM5 25h1v1h-1zM5 35h1v1h-1zM5 36h1v1h-1zM5 37h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 7h1v1h-1zM6 14h1v1h-1zM6 19h1v1h-1zM6 35h1v1h-1zM6 37h1v1h-1zM7 5h1v1h-1zM7 6h1v1h-1zM7 7h1v1h-1zM7 15h1v1h-1zM7 17h1v1h-1zM7 18h1v1h-1zM7 35h1v1h-1zM7 37h1v1h-1zM8 16h1v1h-1zM8 35h1v1h-1zM8 36h1v1h-1zM8 37h1v1h-1zM11 30h1v1h-1zM12 4h1v1h-1zM12 29h1v1h-1zM12 31h1v1h-1zM12 32h1v1h-1zM13 3h1v1h-1zM13 5h1v1h-1zM13 6h1v1h-1zM13 28h1v1h-1zM13 33h1v1h-1zM14 2h1v1h-1zM14 7h1v1h-1zM14 27h1v1h-1zM14 32h1v1h-1zM15 1h1v1h-1zM15 6h1v1h-1zM15 11h1v1h-1zM15 12h1v1h-1zM15 13h1v1h-1zM15 14h1v1h-1zM15 28h1v1h-1zM15 33h1v1h-1zM16 2h1v1h-1zM16 7h1v1h-1zM16 11h1v1h-1zM16 14h1v1h-1zM16 21h1v1h-1zM16 22h1v1h-1zM16 23h1v1h-1zM16 29h1v1h-1zM16 31h1v1h-1zM16 32h1v1h-1zM17 3h1v1h-1zM17 5h1v1h-1zM17 6h1v1h-1zM17 11h1v1h-1zM17 12h1v1h-1zM17 13h1v1h-1zM17 14h1v1h-1zM17 21h1v1h-1zM17 23h1v1h-1zM17 24h1v1h-1zM17 30h1v1h-1zM18 4h1v1h-1zM18 21h1v1h-1zM18 22h1v1h-1zM18 24h1v1h-1zM19 22h1v1h-1zM19 23h1v1h-1zM19 24h1v1h-1z%22/%3E%3Cpath fill=%22%23ffd23f%22 d=%22M3 16h1v1h-1zM4 15h1v1h-1zM4 16h1v1h-1zM4 17h1v1h-1zM4 18h1v1h-1zM5 14h1v1h-1zM5 15h1v1h-1zM5 16h1v1h-1zM5 17h1v1h-1zM6 15h1v1h-1zM6 16h1v1h-1zM6 17h1v1h-1zM6 18h1v1h-1zM7 16h1v1h-1zM13 4h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM15 2h1v1h-1zM15 3h1v1h-1zM15 4h1v1h-1zM15 5h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM16 6h1v1h-1zM17 4h1v1h-1z%22/%3E%3Cpath fill=%22%23ff9ec7%22 d=%22M12 30h1v1h-1zM13 29h1v1h-1zM13 30h1v1h-1zM13 31h1v1h-1zM13 32h1v1h-1zM14 28h1v1h-1zM14 29h1v1h-1zM14 30h1v1h-1zM14 31h1v1h-1zM15 29h1v1h-1zM15 30h1v1h-1zM15 31h1v1h-1zM15 32h1v1h-1zM16 30h1v1h-1z%22/%3E%3Cpath fill=%22%234aa3ff%22 d=%22M5 5h1v1h-1zM6 6h1v1h-1z%22/%3E%3Cpath fill=%22%23ff6b8a%22 d=%22M6 36h1v1h-1zM7 36h1v1h-1zM16 12h1v1h-1zM16 13h1v1h-1z%22/%3E%3Cpath fill=%22%235fd06a%22 d=%22M3 24h1v1h-1zM4 24h1v1h-1z%22/%3E%3Cpath fill=%22%23ffb300%22 d=%22M17 22h1v1h-1zM18 23h1v1h-1z%22/%3E%3Cpath fill=%22%23fff6c8%22 d=%22M1 9h1v1h-1zM2 8h1v1h-1zM2 10h1v1h-1zM3 9h1v1h-1zM9 22h1v1h-1zM10 21h1v1h-1zM10 23h1v1h-1zM11 22h1v1h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M2 9h1v1h-1zM10 22h1v1h-1z%22/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 6px top 8px,right 6px top 8px;background-size:36px auto,36px auto}
 </style>
 </head>
 <body>
@@ -880,7 +927,7 @@ try{
 </script>
 <script>
 const app=document.getElementById('app');
-const APP_VERSION='2026.12.01-7';
+const APP_VERSION='2026.12.01-8';
 /* 房間資料格式的版本：資料結構沒變就不要動它，新舊版手機才能同房。ROOM_MIN 以前的房間格式不確定，不接。 */
 const ROOM_VER='2026.11.05-6', ROOM_MIN='2026.11.03-2';
 const MAXP=8, CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1103,7 +1150,7 @@ function render(){
       ${watchersList().length?`<p class="lastres">觀眾（${watchersList().length}）：${watchersList().map(w=>esc(w.name)).join('、')}</p>`:''}</div>`;
     const chip=(t,c)=>`<span class="pchip ${c}">${esc(t)}</span>`;
     const chips=`${hostM?'':chip(coopM?'合作打魔王':'互相猜','fill red')}${coopM?chip(STAGE_SHORT[s.stage]||'隨機職場','fill pur')+chip(s.diff==='hard'?'魔王困難':'魔王簡單','fill pur'):''}${chip(`${s.len} 位數`,'fill tea')}${chip(s.rep?'可重複':'不重複','fill amb')}${chip(coopM?(turnS?`每人 ${turnS} 秒`:'不限時'):s.finish?'全部猜完':'先猜中','fill blu')}${coopM?'':chip(hcN?`提示算 ${hcN} 次`:'沒有提示','')}${chip(anN?`小天使 ${anN} 次`:'沒有小天使','')}`;
-    h+=hostM?`<div class="card">${seg('data-gmode',[['battle',`${uiIcon('versus')}互相猜`,'red'],['coop',`${bossIc('office')}合作打魔王`,'pur']],s.mode||'battle','','mode')}<button class="rulebtn" id="rulesBtn" type="button"><span class="pwrap">${chips}</span><span class="rulego">修改</span></button></div>`:`<div class="card"><button class="rulebtn" id="rulesInfo" type="button" data-host="${esc(hostName)}"><span class="pwrap">${chips}</span><span class="rulego ro">只有房主<br>能改</span></button></div>`;
+    h+=hostM?`<div class="card mrules"><div class="mrow"><span class="mlab">遊戲<br>模式</span>${seg('data-gmode',[['battle',`${uiIcon('versus')}互相猜`,'red'],['coop',`${bossIc('office')}合作打魔王`,'pur']],s.mode||'battle','','mode')}</div><button class="rulebtn mrow" id="rulesBtn" type="button"><span class="mlab">規則</span><span class="pwrap">${chips}</span><span class="rulego">修改</span></button></div>`:`<div class="card mrules"><button class="rulebtn mrow" id="rulesInfo" type="button" data-host="${esc(hostName)}"><span class="mlab">規則</span><span class="pwrap">${chips}</span><span class="rulego ro">只有房主<br>能改</span></button></div>`;
     if(hostM){const inv=D.P.length<2, force=!inv&&!allReady&&readyN+1>=(coopM?1:2), st=`<button class="btn ${inv||force?'':'stk'}" id="start" ${allReady?'':'disabled'}>${allReady?'開始遊戲':others.length?`等大家準備 ${readyN}/${others.length}`:'等朋友加入'}</button>`;
       h+=inv?`<div class="row stk nosh"><button class="btn blue" id="inviteBtn" type="button">邀請朋友</button>${st}</div>`:force?`<div class="row stk nosh">${st}<button class="btn ghost" id="forceStart" type="button">不等了，開始</button></div>`:st;}
     else { const rd=s.seats[me].ready; h+=`<button class="btn stk ${rd?'ghost':''}" id="ready">${rd?'取消準備':'準備完成'}</button>${rd?`<p class="hand" style="text-align:center;align-self:center"><span class="dot"></span>等 ${esc(hostName)} 開始遊戲</p>`:''}`; }
@@ -1157,8 +1204,8 @@ function render(){
   else {
     const top=D.rank.filter(r=>r.place===1);
     h+=`<div class="card center mres" style="padding-block:20px"><span class="rrib">第 ${s.round} 局結束</span>
-      <h1>${!top.length?'沒有人猜中':top.length>1?top.map(r=>esc(nameOf(r.id))).join('、')+' 並列第一！':esc(nameOf(top[0].id))+' 獲勝！'}</h1>${podium(D)}</div>
-      <div class="card"><span class="lbl">排名</span><div class="plist">${D.rank.map(r=>`<div class="prow${r.place&&r.place<=3?' p'+r.place:''}"><span class="pn">${r.place&&r.place<=3?'<i class="crn"></i>':''}<b class="place">${r.place?r.place:'－'}</b>${esc(nameOf(r.id))}${r.id===me?'<span class="pill me">你</span>':''}</span><span class="pc">${r.c?`${r.c} 次猜中${usedTxt(r,D)}`:r.out==='gave'?`放棄（${r.n} 次）`:r.out==='left'?(benchOf(r.id)?'場邊':'已離開'):`${r.n} 次，最高 ${r.best?r.best.A+'A'+r.best.B+'B':'—'}`}</span></div>`).join('')}</div></div>
+      ${resTitle(top)}${podium(D)}</div>
+      <div class="card"><span class="lbl">排名</span><div class="plist">${D.rank.map(r=>`<div class="prow${r.place&&r.place<=3?' p'+r.place:''}"><span class="pn">${r.place&&r.place<=3?'<i class="crn"></i>':''}<b class="place">${r.place?r.place:'－'}</b><span class="rav">${pxHead({look:lookOf(r.id)})}</span>${esc(nameOf(r.id))}${r.id===me?'<span class="pill me">你</span>':''}</span><span class="pc">${r.c?`${r.c} 次猜中${usedTxt(r,D)}`:r.out==='gave'?`放棄（${r.n} 次）`:r.out==='left'?(benchOf(r.id)?'場邊':'已離開'):`${r.n} 次，最高 ${r.best?r.best.A+'A'+r.best.B+'B':'—'}`}</span></div>`).join('')}</div></div>
       <div class="card"><span class="lbl">大家的題目</span><div class="plist">${D.parts.map(id=>`<div class="prow"><span class="pn">${esc(nameOf(id))} 出的題</span><span class="pc"><b class="secret">${esc(secretOf(id)||'？')}</b></span></div>`).join('')}</div></div>`;
     h+=`<button class="btn stk" id="again">回到大廳</button>`;
     h+=board(D, inGame?me:D.parts[0]);
@@ -1213,8 +1260,11 @@ function sideUI(chatOn,notesOn){
   const nl=document.querySelector('#notesWrap .dhead .lbl'); if(nl) nl.textContent=sharedNotes?'全隊共享筆記（大家都能看、都能改）':'我的筆記（只有你看得到）';
   if(notesOpen) renderMine();
   if(histOpen) drawHistM();
-  fitHist();
+  fitHist();fitHome();fitLobby();
+  /* 字型、圖片晚一點才排好時再量一次 */
+  clearTimeout(fitT);fitT=setTimeout(()=>{fitHome();fitLobby();},300);
 }
+let fitT=0;if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHist();fitHome();fitLobby();});
 /* 猜題紀錄的高度跟著畫面算：最新一筆要看得到，不能被下方的鍵盤蓋住 */
 function fitHist(){const m=document.getElementById('mineH');if(!m)return;const b=document.querySelector('.padbox');
   /* 輪到別人猜（沒有鍵盤）時，紀錄框撐滿剩下的空間，不要固定 190 */
@@ -1222,7 +1272,19 @@ function fitHist(){const m=document.getElementById('mineH');if(!m)return;const b
   /* 主畫面 App 的頁面高度是 --app-h（比 innerHeight 高，色帶才貼底），用它算，紀錄下方才不會空一段 */
   if(b){const H=Math.max(innerHeight,document.body.offsetHeight&&parseFloat(getComputedStyle(document.body).minHeight)||0),top=m.getBoundingClientRect().top+scrollY,t=document.querySelector('.tools'),sb=parseFloat(getComputedStyle(document.body).paddingBottom)||0;const h=Math.max(40,Math.floor(H-top-b.offsetHeight-(t?t.offsetHeight+12:0)-sb-30));m.style.maxHeight=h+'px';const ov=document.documentElement.scrollHeight-H;if(ov>0){const cs=getComputedStyle(m),pad=cs.boxSizing==='border-box'?0:(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.borderTopWidth)||0)+(parseFloat(cs.borderBottomWidth)||0);m.style.maxHeight=Math.max(40,Math.min(h,m.offsetHeight-pad)-ov)+'px';}}
   m.scrollTop=m.scrollHeight;}
-addEventListener('resize',()=>fitHist());
+/* 首頁：logo、按鈕排好後，剩下的高度全部給角色舞台（小手機最少 96、最高 260），不讓首頁超出一屏 */
+/* 大廳：模式和規則排好後，剩下的高度加在舞台上方（給丟東西的拋物線空間），最多 160 格；高度不夠時不加（小手機 8 人照舊可以往下滑） */
+let lobbyTop=0,lobbyFitting=false;
+/* 畫面還剩多少高度（負的＝超出）：固定在下方的按鈕（sticky）用原本的位置算，不用黏住時的位置 */
+function spareH(){const de=document.documentElement,bd=document.body,H=Math.max(innerHeight,parseFloat(getComputedStyle(bd).minHeight)||0);
+  const o1=bd.style.minHeight,o2=de.style.minHeight;bd.style.minHeight='0px';de.style.minHeight='0px';const h=bd.getBoundingClientRect().height;bd.style.minHeight=o1;de.style.minHeight=o2;return Math.floor(H-h-1);}
+function fitLobby(){if(lobbyFitting)return;const st=document.querySelector('svg.stage.lobst');if(!st){lobbyTop=0;return;}
+  const spare=spareH(),r=st.getBoundingClientRect(),vb=st.viewBox.baseVal;if(!r.width||!vb)return;const u=vb.width/r.width,baseH=vb.height-lobbyTop;
+  let want=Math.round((r.height+spare)*u-baseH);want=want<8?0:Math.min(160,want);
+  if(Math.abs(want-lobbyTop)>=6){lobbyTop=want;lobbyFitting=true;try{render();}finally{lobbyFitting=false;}}}
+function fitHome(){const st=document.querySelector('.homehero svg.stage');if(!st)return;st.style.maxHeight='';
+  const spare=spareH(),h=st.getBoundingClientRect().height;st.style.maxHeight=Math.max(96,Math.min(260,h+spare))+'px';}
+addEventListener('resize',()=>{fitHist();fitHome();fitLobby();});
 function renderMine(){
   const el=document.getElementById('dmine'); if(!el||(!R&&!solo))return;
   const L=solo?solo.hist:(R&&g().phase==='coop')?coopState().T:(derive().by[me]||[]);
@@ -2178,6 +2240,9 @@ function pxLying(o,px){const dino=o.prop==='dino',b=pxBuild(o);
   return{svg:`<g transform="translate(${-(rb.x0+w/2)*px} ${-(rb.y0+h/2)*px}) scale(${px})" shape-rendering="crispEdges">${pxPaths(pxOutline(M))}${pxPaths(M)}</g>`,headX:(dino?7:6.5)*px,bodyX:(dino?-2:-2.5)*px,h:h*px};
 }
 /* 只取頭部的小圖示 */
+/* 結算大標題：一人＝「小美獲勝！」，並列＝「三人並列第一！」（全名在頒獎台和排名表），名字長時字小一點 */
+function resTitle(top){const N=['','','兩','三','四','五','六','七','八'];if(!top.length)return '<h1>沒有人猜中</h1>';
+  if(top.length>1)return `<h1>${N[top.length]||top.length}人並列第一！</h1>`;const nm=nameOf(top[0].id),n=[...nm].length;return `<h1 class="${n>5?'lng':''}">${esc(nm)}獲勝！</h1>`;}
 function pxHead(o){if(px48Use(o))return px48Head(o);const b=pxBuild(o),lim=o.lim||(o.prop==='dino'?12:13),M=new Map();
   b.M.forEach((c,k)=>{if(+k.split(',')[1]<=lim)M.set(k,c);});const F=b.F[b.face]||b.F.normal;
   const bx=pxBox(M),w=bx.x1-bx.x0+3,h=bx.y1-bx.y0+3,s=Math.max(w,h);
@@ -2299,6 +2364,15 @@ function randLook(seed){let x=seed==null?Math.floor(Math.random()*2147483647):ha
 function myLook(){let o=parseLook(ls.get('ab_look'));if(!o){o=randLook();o.face=[0,1,3,5,7][Math.floor(Math.random()*5)];ls.set('ab_look',lookStr(o));}return o;}
 function lookOf(id){const st=(typeof g==='function'&&g()&&g().seats)||{};return parseLook(st[id]&&st[id].look)||parseLook(((g()&&g().watchers)||{})[id]&&g().watchers[id].look)||(id===me?myLook():randLook(id));}
 function headSVG(o,face,lim){return pxHead({look:o,face:face||null,lim});}
+/* 編輯角色分頁的小圖示（12 格，照設定稿的樣子畫：頭髮、調色盤、笑臉、鬍子、高帽、膚色、衣服） */
+const LOOK_TABIC={
+ hair:[["....XXXX....","..XXhhhhXX..",".XhHHhhhhhX.","XhHHhhhhhhhX","XhHhhhhhhhhX","XhhhhXXhhhhX","XhhhX..XhhhX",".XXX....XXX."],{X:'#1d1524',h:'#8a5233',H:'#c47b4a'}],
+ hc:[["...XXXXXX...",".XXwwwwwwXX.","XwwRwwBwwwwX","XwYwwwwwGwwX","XwwwwXXwwwwX",".XwwX..XwwwX","..XX...XwwX.","........XX.."],{X:'#1d1524',w:'#f6e7c8',R:'#e04a4a',B:'#3b82e6',Y:'#ffd23f',G:'#4cc35a'}],
+ face:[["..XXXXXX..",".XssssssX.","XssXssXssX","XssXssXssX","XssssssssX","XsXssssXsX",".XsXXXXsX.","..XXXXXX.."],{X:'#1d1524',s:'#ffe08a'}],
+ beard:[["............",".XX......XX.","XmmX.XX.XmmX","XmmmXmmXmmmX",".XmmmmmmmmX.","..XXXXXXXX..","............"],{X:'#1d1524',m:'#4a3a5a'}],
+ acc:[["...XXXXXX...","...XppppX...","...XpPppX...","...XpPppX...","...XyyyyX...",".XXXXXXXXXX.","XppppppppppX",".XXXXXXXXXX."],{X:'#1d1524',p:'#7b4fc4',P:'#a685e8',y:'#ffd23f'}],
+ skin:[["...XXXX...",".XXssssXX.","XsSsssssX.","XsSssssssX","XssssssssX","XssssssssX",".XssssssX.","..XXXXXX.."].map(r=>r.padEnd(10,'.')),{X:'#1d1524',s:'#f2c9a6',S:'#fbe3cf'}],
+ shirt:[[".XXX....XXX.","XbbbXXXXbbbX","XbbbbbbbbbbX",".XXbbbbbbXX.","..XbbBbbbX..","..XbbbbbbX..","..XXXXXXXX.."],{X:'#1d1524',b:'#5aa7ef',B:'#8cc4f7'}]};
 const LOOKTABS=[['hair','髮型'],['hc','髮色'],['face','表情'],['beard','鬍子'],['acc','配件'],['skin','膚色'],['shirt','衣服']];
 function openLook(){
   if(document.getElementById('nick'))readNick();
@@ -2311,7 +2385,7 @@ function openLook(){
     const th=k=>LOOK[k].map(([,lb],i)=>`<button type="button" class="th ${cur[k]===i?'on':''}" data-k="${k}" data-i="${i}">${headSVG(Object.assign({},cur,{[k]:i}),null,k==='acc'?19:k==='beard'?15:0)}<span>${lb}</span></button>`).join('');
     el.innerHTML=`<div class="card lookbox"><div class="dhead"><h2 style="flex:1 1 auto;margin:0">我的角色</h2><button type="button" class="dclose" data-lk="x" aria-label="關閉">✕</button></div>
      ${bak?'':`<div class="lookpv">${stageSVG([{id:'pv',name:'',look:cur,self:true,noyou:true}])}</div>${code?'':`<input type="text" id="lookName" maxlength="8" value="${esc(nm)}" placeholder="名字" aria-label="名字" autocomplete="off">`}`}
-     <div class="looktabs">${LOOKTABS.map(([k,lb])=>`<button type="button" data-tab="${k}" aria-pressed="${tab===k}">${lb}</button>`).join('')}</div>
+     <div class="looktabs ltab7">${LOOKTABS.map(([k,lb])=>`<button type="button" data-tab="${k}" aria-pressed="${tab===k}"><span class="ltic">${pxIcon(LOOK_TABIC[k][0],LOOK_TABIC[k][1])}</span>${lb}</button>`).join('')}</div>
      <div class="lookpane">${bak?`<div class="lookbak"><p class="rules" style="margin:0">換手機、或重新加到主畫面時，名字和角色不會跟著過去。先複製這串代碼，到新的地方貼上再按套用。</p><input type="text" id="lkCode" value="${esc((nm||'')+'|'+lookStr(cur))}" autocomplete="off" aria-label="角色代碼"><div class="row"><button type="button" class="btn ghost small" data-lk="copy">複製</button><button type="button" class="btn small" data-lk="apply">套用</button></div></div>`:tab==='hc'||tab==='skin'||tab==='shirt'?`<div class="swr">${sw(tab)}</div>`:`<div class="thr">${th(tab)}</div>`}</div>
      <div class="lookbtns"><button type="button" class="peek" data-lk="r">${uiIcon('dice')} 隨機</button><button type="button" class="peek" data-lk="b">${bak?'回去選造型':'備份角色'}</button><button type="button" class="btn" data-lk="ok">完成</button></div></div>`;
     const nb=el.querySelector('.lookbox'); if(nb)nb.scrollTop=sc;};
@@ -2351,9 +2425,9 @@ function svgWinner(x,feetY,name,color,i,boss,prop,look,who,tg,sc){
   return charSVG(x,feetY,name,color,{who,target:tg?who:null,look,boss,prop,face,crown:!boss,pose:boss||prop?'':'win',cls:'bob',delay:i*.3,scale:sc&&px48Use({look,boss,prop})?sc:1});
 }
 /* 舞台站位（11/30 選 C）：1～4 人單排；5～8 人前後兩排交錯（後排略小、左右錯開），名牌另外一層 */
-function stageLayout(n){const W=360;
-  if(n<=4){const s=[1,1.2,1.05,1,.86][n],feet=8+131*s,gap=W/(n+1);return{W,H:feet+26,P:[...Array(n)].map((_,i)=>({x:n===2?[W*.3,W*.7][i]:gap*(i+1),feet,s,row:1}))};}
-  const nb=Math.floor(n/2),nf=n-nb,sb=n<=6?.64:.58,sf=n<=6?.72:.66,bf=8+131*sb,ff=bf+(n<=6?90:84),m=n<=6?44:36,step=(W-2*m)/(n-1);
+function stageLayout(n,k){const W=360;k=k||1;
+  if(n<=4){const s=[1,1.2,1.05,1,.86][n]*k,feet=8+131*s,gap=W/(n+1);return{W,H:feet+26,P:[...Array(n)].map((_,i)=>({x:n===2?[W*.3,W*.7][i]:gap*(i+1),feet,s,row:1}))};}
+  const nb=Math.floor(n/2),nf=n-nb,sb=(n<=6?.64:.58)*k,sf=(n<=6?.72:.66)*k,bf=8+131*sb,ff=bf+(n<=6?90:84)*k,m=n<=6?44:36,step=(W-2*m)/(n-1);
   return{W,H:ff+26,P:[...Array(n)].map((_,j)=>{const back=nb===nf?j%2===0:j%2===1;return{x:m+j*step,feet:back?bf:ff,s:back?sb:sf,row:back?0:1};})};}
 /* 名牌：王冠＝房主、綠勾＝已準備、灰＝未準備或離線；自己的名牌是黃底藍框；後排名字最多 3 個字（放在前排兩人之間的空隙） */
 function namePlate(x,y,name,o){if(!name)return '';o=o||{};const max=o.max||6,ch=[...name],nm=ch.length>max?ch.slice(0,max-1).join('')+'…':name;
@@ -2365,7 +2439,9 @@ function namePlate(x,y,name,o){if(!name)return '';o=o||{};const max=o.max||6,ch=
 const TAGST={'房主':'host','已準備':'ok','未準備':'wait','離線':'gone'};
 function stageSVG(list,opt){opt=opt||{};
   const n=list.length; if(!n) return '';
-  const L=stageLayout(n), order=list.map((p,i)=>i).sort((a,b)=>L.P[a].feet-L.P[b].feet);
+  /* 大廳加高時：一部分把角色放大（最多 1.15 倍），其他留在上方 */
+  let T=opt.lob?lobbyTop:0,L=stageLayout(n);if(T>0){const L2=stageLayout(n,Math.min(1.15,1+T/L.H*.5));T=Math.max(0,T-(L2.H-L.H));L=L2;}
+  const order=list.map((p,i)=>i).sort((a,b)=>L.P[a].feet-L.P[b].feet);
   let out='',pl='';
   order.forEach(i=>{const p=list[i],q=Object.assign({},L.P[i]),isMe=p.self||p.id===me,s=p.boss?Math.min(1.1,q.s+.2):q.s;
     /* 魔王比玩家寬：依實際寬度往舞台內側挪，不讓尾巴、手持物被切掉 */
@@ -2375,12 +2451,12 @@ function stageSVG(list,opt){opt=opt||{};
     const st=p.tag?TAGST[p.tag[0]]||'':'', back=q.row===0;
     pl+=namePlate(q.x,q.feet+(back?9:11),p.name,{st,me:isMe&&!p.noyou&&n>1,fs:back?8.5:n>4?9:10,max:back?3:n>4?4:6,title:true});});
   /* 舞台背景（首頁除外）：地板後緣在最後排腳底上面 14 格 */
-  const bg=list.length===1&&list[0].id==='home'?'':stageBg(L.W,0,L.H,Math.min(...L.P.map(q=>q.feet))-20*PXS/3);
+  const bg=list.length===1&&list[0].id==='home'?'':stageBg(L.W,-T,L.H,Math.min(...L.P.map(q=>q.feet))-20*PXS/3);
   /* 首頁小舞台兩側的草叢小花（12/01 精修，照首頁設計稿；純裝飾） */
   const bush=['.....GG.....GG....','...GGgGG..GGgGGG..','..GGgGGGGGGGgGGGG.','.GGGGGGgGGGGGGGgGG','GGgGGGGGGGgGGGGGGG','GGGGGgGGGGGGGGgGGG','.GGGGGGGGGGGGGGGG.'],
     flw=['.P.','PYP','.P.','.g.'],dec=bg?'':pxGr(bush,{G:'#5fb85a',g:'#3f8f45'},40,L.H-26,3.6)+pxGr(bush,{G:'#5fb85a',g:'#3f8f45'},L.W-40,L.H-26,3.6,'','',true)
       +pxGr(flw,{P:'#ff8fb0',Y:'#ffd34d',g:'#3f8f45'},20,L.H-44,3.2)+pxGr(flw,{P:'#fff1a8',Y:'#ff8a3c',g:'#3f8f45'},62,L.H-40,3)+pxGr(flw,{P:'#8fc8ff',Y:'#ffd34d',g:'#3f8f45'},L.W-20,L.H-44,3.2)+pxGr(flw,{P:'#ff8fb0',Y:'#ffd34d',g:'#3f8f45'},L.W-62,L.H-40,3);
-  return `<svg class="stage${bg?' stbg':''}${opt.lob&&n>4?' lob':''}" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="玩家角色">${bg}${dec}${out}${pl}</svg>`;
+  return `<svg class="stage${bg?' stbg':''}${opt.lob&&n>4?' lob':''}${opt.lob?' lobst':''}${T?' lobx':''}" viewBox="0 ${-T} ${L.W} ${L.H+T}" role="img" aria-label="玩家角色">${bg}${dec}${out}${pl}</svg>`;
 }
 /* 結算（11/30 選 C）：舞台背景＋金色頒獎台（星星麥穗）站贏家、名字布條在台面前緣；輸家用敗北姿勢（正面撲倒為主，兩側斜向側倒、前排無力坐倒），頭頂暈眩星星，允許局部重疊
    [x, 貼地位置（相對 ground）, 姿勢, 左右翻]；魔王輸了暫時沿用舊的倒地圖 */
@@ -3079,7 +3155,7 @@ function renderWatch(){
       ${D.P.length<MAXP?`<button class="btn ghost" id="becomePlayer">我也要玩（改成加入玩家）</button>`:''}`;
   } else if(D.status==='over'){
     const top=D.rank.filter(r=>r.place===1);
-    h+=`<div class="card center mres" style="padding-block:20px"><span class="rrib">第 ${s.round} 局結束</span><h1>${!top.length?'沒有人猜中':top.length>1?top.map(r=>esc(nameOf(r.id))).join('、')+' 並列第一！':esc(nameOf(top[0].id))+' 獲勝！'}</h1>${podium(D)}</div>`;
+    h+=`<div class="card center mres" style="padding-block:20px"><span class="rrib">第 ${s.round} 局結束</span>${resTitle(top)}${podium(D)}</div>`;
   } else if(D.status!=='playing'){
     h+=`<div class="card center"><h2>${D.status==='secret'?'大家正在出題':'題目分配中'}<span class="dots"></span></h2><p class="hand">出好的題目你都看得到</p></div>`;
   }

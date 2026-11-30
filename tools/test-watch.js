@@ -3,7 +3,7 @@ const {chromium,reset,room,shot,layout}=require('./lib');
 let fails=0;const ok=(c,m)=>{console.log((c?'✓ ':'✗ ')+m);if(!c)fails++;};
 (async()=>{const b=await chromium.launch();
  await reset();let r=await room(b,3,{vp:{width:402,height:776}});let [h,a,x]=r.ps;
- ok(!!(await a.$('#toWatch'))&&!!(await a.$('#leave')),'大廳有改觀戰和離開房間');ok((await layout(a)).length===0,'標題列沒有超出');
+ ok(!!(await a.$('#toWatch'))&&!!(await a.$('#leave')),'大廳有改觀戰和離開房間');{const L=await layout(a);if(L.length)console.log('layout',L);ok(L.length===0,'標題列沒有超出');}
  await shot(a,'watch-lobby');
  await a.click('#toWatch');await a.waitForSelector('.ghostcard',{timeout:5000});
  ok(await a.evaluate(()=>isWatcher(me)&&!isSeated(me)),'改成觀眾');await h.waitForTimeout(300);
