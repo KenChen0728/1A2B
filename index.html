@@ -810,7 +810,7 @@ try{
 </script>
 <script>
 const app=document.getElementById('app');
-const APP_VERSION='2026.11.30-7';
+const APP_VERSION='2026.12.01-1';
 /* 房間資料格式的版本：資料結構沒變就不要動它，新舊版手機才能同房。ROOM_MIN 以前的房間格式不確定，不接。 */
 const ROOM_VER='2026.11.05-6', ROOM_MIN='2026.11.03-2';
 const MAXP=8, CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -2256,7 +2256,7 @@ function stageSVG(list,opt){opt=opt||{};
 }
 /* 結算（11/30 選 C）：舞台背景＋金色頒獎台（星星麥穗）站贏家、名字布條在台面前緣；輸家用敗北姿勢（正面撲倒為主，兩側斜向側倒、前排無力坐倒），頭頂暈眩星星，允許局部重疊
    [x, 貼地位置（相對 ground）, 姿勢, 左右翻]；魔王輸了暫時沿用舊的倒地圖 */
-const LOSE_SLOTS=[[70,-64,'side',0],[290,-64,'side',1],['L',-6,'sit',0],['R',-6,'sit',1],[38,-34,'prone',1],[322,-34,'prone',0],[326,-2,'prone',1]];
+const LOSE_SLOTS=[[70,-64,'side',0],[294,-64,'side',1],['L',-6,'sit',0],['R',-6,'sit',1],[38,-34,'prone',1],[322,-34,'prone',0],[332,-2,'prone',1]];
 const LOSE_BIG=[[66,-30,'prone',0],[294,-30,'prone',1]];
 /* 敗北特效輪流：暈眩星星、腫包、番茄汁、沒有，不是每個人都一樣 */
 const LOSE_FX=['dizzy','splat','bump','dizzy','none','splat','bump'];
@@ -2274,7 +2274,7 @@ function scene(ws,ls,line,label,opt){ opt=opt||{};
   /* 頒獎台 42 格高、台面 0～12 行（贏家腳踩第 7 行），名字布條在正面中間（第 29 行），不擋台面和腳 */
   const n=ws.length, podTop=ground-2-42*u, layerTop=podTop+7*u;
   let w='', topY, bx, by;
-  const pod=`<ellipse cx="${W/2}" cy="${ground-2}" rx="${pw/2+6}" ry="6" fill="#000" opacity=".18"/><g class="podbox">${stPodium(W/2,podTop,pwc)}</g>`;
+  const pod=`<ellipse cx="${W/2}" cy="${ground-2}" rx="${pw/2+8}" ry="6" fill="#000" opacity=".16"/><ellipse cx="${W/2}" cy="${ground-2}" rx="${pw/2-4}" ry="3" fill="#000" opacity=".22"/><g class="podbox">${stPodium(W/2,podTop,pwc)}</g>`;
   if(n){
     const wstep=Math.min(64,(pw-30)/n), wx0=W/2-wstep*(n-1)/2;
     ws.forEach((p,i)=>{w+=svgWinner(wx0+i*wstep,layerTop,'',p.color,i,p.boss,p.prop,p.look,p.who,p.tg,.9);});
