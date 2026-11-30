@@ -4,7 +4,7 @@ const PROFILES=[
  ['pwa430',430,868,0,34],['pwa402',402,810,0,34],['pwa393',393,793,0,34],['pwa390',390,797,0,34],['pwa375',375,762,0,34],
  ['se',375,647,0,0],['safari390',390,664,0,0],['safari430',430,746,0,0],['line390',390,700,0,0],['and360',360,640,0,0],['and412',412,783,0,0]];
 const only=process.argv[2];
-const MUST=new Set(['home','join','soloCfg','soloSetup','soloResult','lobbyHost','lobbyGuest','lobbyGuestReady','lobbyHost8','lobbyGuest8','coopLobby','secret','secretWait','overBtn','soloPlay0','soloPlay1','soloPlay3','play0','play1','play3','coopPlay0']);
+const MUST=new Set(['lobbyHost8Items','lobbyGuest8Items','home','join','soloCfg','soloSetup','soloResult','lobbyHost','lobbyGuest','lobbyGuestReady','lobbyHost8','lobbyGuest8','coopLobby','secret','secretWait','overBtn','soloPlay0','soloPlay1','soloPlay3','play0','play1','play3','coopPlay0']);
 const css=(t,b)=>`:root{--safe-top:${t}px!important;--safe-bot:${b}px!important}`;
 const measure=(p)=>p.evaluate(()=>{const de=document.documentElement;return{over:Math.max(0,de.scrollHeight-innerHeight),h:de.scrollHeight};});
 (async()=>{const b=await chromium.launch();let fail=0;const rows={};
@@ -30,6 +30,8 @@ const measure=(p)=>p.evaluate(()=>{const de=document.documentElement;return{over
   await rec(ho,'lobbyHost');await rec(gu,'lobbyGuest');
   await ho.evaluate(async()=>{const seats={};for(let i=0;i<6;i++)seats['f'+i]={name:'玩家名字'+i,ready:i%2===0,joinedAt:Date.now(),look:'1.1.1.1.1.1.0',hb:Date.now()};await roomRef().update({seats,lastResult:{round:1,text:'房主阿明 獲勝（4 次猜中）'}});});
   await rec(ho,'lobbyHost8');await rec(gu,'lobbyGuest8');
+  /* 小手機（高 700 以下）的 8 人大廳可以往下滑，但舞台和道具列要整個在第一個畫面裡 */
+  if(h<=700){for(const [p,k] of [[ho,'lobbyHost8'],[gu,'lobbyGuest8']]){R[k+'Scroll']=R[k];delete R[k];R[k+'Items']=await p.evaluate(()=>{const e=document.querySelector('.items');return e?Math.max(0,Math.round(e.getBoundingClientRect().bottom-innerHeight)):999;});}}
   await ho.evaluate(async()=>{const seats={};for(let i=0;i<6;i++)seats['f'+i]=null;await roomRef().update({seats});});await ho.waitForTimeout(200);
   await gu.click('#ready');await ho.waitForTimeout(250);await rec(gu,'lobbyGuestReady');await ho.click('#start');await gu.waitForSelector('.pad');
   await rec(ho,'secret');await ho.click('#randSecret');await ho.click('.pad [data-k="ok"]');await rec(ho,'secretWait');
