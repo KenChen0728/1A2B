@@ -772,6 +772,35 @@ header:not(.home){background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.
 #vsM::before,#vsM::after{content:'';position:absolute;top:4%;width:46px;height:92px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 40%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231d1524%22 d=%22M9 0h10l-5 14h6l-16 26 4-18h-6z%22/%3E%3Cpath fill=%22%23ffe066%22 d=%22M10 2h6l-5 13h6l-11 19 3-14h-6z%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
 #vsM::before{left:30%;transform:rotate(-14deg)}#vsM::after{right:30%;transform:scaleX(-1) rotate(-14deg)}
 @media (prefers-reduced-motion:reduce){#vsM::before,#vsM::after{display:none}}
+
+/* ===== 12/01 介面精修第二輪 ===== */
+/* 結算：第 N 局結束彩帶、獲勝大標題、排名前三名皇冠 */
+.mres .rrib{align-self:center;display:inline-block;padding:3px 18px 4px;color:#fff;background:#7b4fc4;border-radius:10px;box-shadow:0 0 0 3px var(--ol),0 4px 0 3px var(--ol);font-family:var(--f-disp);font-size:16px;text-shadow:-1.5px 0 var(--ol),1.5px 0 var(--ol),0 -1.5px var(--ol),0 1.5px var(--ol)}
+.mres h1{font-family:var(--f-disp);font-size:34px;line-height:1.2;color:#ffd23f;margin:4px 0 0;text-shadow:-3px 0 var(--ol),3px 0 var(--ol),0 -3px var(--ol),0 3px var(--ol),-2px -2px var(--ol),2px 2px var(--ol),-2px 2px var(--ol),2px -2px var(--ol)}
+.prow.p1,.prow.p2,.prow.p3{border-radius:10px;border-bottom:0;margin-bottom:4px;padding-inline:8px}
+.prow.p1{background:#fff1b8}.prow.p2{background:#eef0f6}.prow.p3{background:#f8e3cf}
+.prow .crn{display:inline-block;width:22px;height:16px;margin-right:-2px;background:center/contain no-repeat}
+.prow.p1 .crn{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 11 8%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231d1524%22 d=%22M0 1h2v1h1v1h1v-2h1v-1h1v1h1v2h1v-1h1v-1h2v7h-11z%22/%3E%3Cpath fill=%22%23ffd23f%22 d=%22M1 2h1v1h1v1h2v-2h1v2h2v-1h1v-1h1v5h-9z%22/%3E%3Cpath fill=%22%23d18f12%22 d=%22M1 6h9v1h-9z%22/%3E%3C/svg%3E")}.prow.p2 .crn{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 11 8%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231d1524%22 d=%22M0 1h2v1h1v1h1v-2h1v-1h1v1h1v2h1v-1h1v-1h2v7h-11z%22/%3E%3Cpath fill=%22%23cfd6e2%22 d=%22M1 2h1v1h1v1h2v-2h1v2h2v-1h1v-1h1v5h-9z%22/%3E%3Cpath fill=%22%238d97a8%22 d=%22M1 6h9v1h-9z%22/%3E%3C/svg%3E")}.prow.p3 .crn{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 11 8%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231d1524%22 d=%22M0 1h2v1h1v1h1v-2h1v-1h1v1h1v2h1v-1h1v-1h2v7h-11z%22/%3E%3Cpath fill=%22%23e9a36c%22 d=%22M1 2h1v1h1v1h2v-2h1v2h2v-1h1v-1h1v5h-9z%22/%3E%3Cpath fill=%22%23a8653a%22 d=%22M1 6h9v1h-9z%22/%3E%3C/svg%3E")}
+/* 猜題中：紫色彩帶標題＋對手頭像（不加高） */
+.chead h2.ht{display:inline-flex;align-items:center;gap:6px;background:#7b4fc4;color:#fff;padding:1px 12px 2px 6px;border-radius:10px;box-shadow:0 0 0 2.5px var(--ol),0 3px 0 2.5px var(--ol);font-size:16px;line-height:1.3;text-shadow:-1.5px 0 var(--ol),1.5px 0 var(--ol),0 -1.5px var(--ol),0 1.5px var(--ol);max-width:calc(100% - 96px)}
+.chead h2.ht .hav{flex:0 0 26px;width:26px;height:26px;background:#fff8ea;border-radius:50%;box-shadow:0 0 0 2px var(--ol);overflow:hidden;display:grid;place-items:center}
+.chead h2.ht .hav svg{width:24px;height:24px}
+.chead h2.ht .htx{overflow:hidden;text-overflow:ellipsis}
+/* 輸入格：白色方塊，高螢幕再大一點 */
+.padbox:not(.setp) .slot{background:#fff;border-bottom:0;border-radius:10px;box-shadow:0 0 0 3px var(--ol),inset 0 -4px 0 #e8ddf6}
+@media (min-height:761px){.padbox:not(.setp) .slot{width:58px;height:45px;font-size:33px}}@media (min-height:820px){.padbox:not(.setp) .slot{height:52px;font-size:36px}}
+/* 編輯角色：標題彩帶、選中格黃框打勾 */
+.lookbox .dhead h2{flex:0 1 auto!important;display:inline-block;padding:2px 16px 3px;color:#fff;background:#7b4fc4;border-radius:10px;box-shadow:0 0 0 3px var(--ol),0 4px 0 3px var(--ol);font-family:var(--f-disp);text-shadow:-1.5px 0 var(--ol),1.5px 0 var(--ol),0 -1.5px var(--ol),0 1.5px var(--ol)}
+.lookbox .dhead{justify-content:space-between}
+.lookbox .th.on{position:relative;background:#fff1b8!important;box-shadow:0 0 0 3px #ffb300,0 0 0 5px var(--ol)!important}
+.lookbox .th.on::after,.lookbox .sw.on::after{content:'';position:absolute;right:-5px;top:-5px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 11 11%22 shape-rendering=%22crispEdges%22%3E%3Ccircle cx=%225.5%22 cy=%225.5%22 r=%225.5%22 fill=%22%231d1524%22/%3E%3Ccircle cx=%225.5%22 cy=%225.5%22 r=%224.3%22 fill=%22%234cc35a%22/%3E%3Cpath fill=%22%23fff%22 d=%22M7 3h1v1h1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1v1h1v-1h1v-1h1z%22/%3E%3C/svg%3E") center/contain no-repeat}
+.lookbox .sw.on{position:relative}
+/* 主要按鈕兩側的閃光線（只加在開新房間、大廳開始） */
+#create,#start{position:relative;overflow:visible}
+#create::before,#create::after,#start::before,#start::after{content:'';position:absolute;top:50%;width:16px;height:22px;margin-top:-11px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 16%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231d1524%22 d=%22M1 1h3v5h-3zM5 6h3v3h-3zM1 10h3v5h-3z%22/%3E%3Cpath fill=%22%23ffd34d%22 d=%22M2 2h1v3h-1zM6 7h1v1h-1zM2 11h1v3h-1z%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+#create::before,#start::before{left:-13px;transform:scaleX(-1)}#create::after,#start::after{right:-13px}
+/* 高螢幕：首頁和結算的主標題放大約 12%（小手機不變） */
+@media (min-height:860px){header.home h1.logo{font-size:112%}.mres h1,.card.res h1{font-size:112%}}
 </style>
 </head>
 <body>
@@ -851,7 +880,7 @@ try{
 </script>
 <script>
 const app=document.getElementById('app');
-const APP_VERSION='2026.12.01-6';
+const APP_VERSION='2026.12.01-7';
 /* 房間資料格式的版本：資料結構沒變就不要動它，新舊版手機才能同房。ROOM_MIN 以前的房間格式不確定，不接。 */
 const ROOM_VER='2026.11.05-6', ROOM_MIN='2026.11.03-2';
 const MAXP=8, CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1118,7 +1147,7 @@ function render(){
       else if(D.waiting(me)) h+=`<div class="card center"><h2>第 ${D.by[me].length} 次已送出</h2><p class="hand"><span class="dot"></span>等其他人猜完這一回合（${D.parts.filter(id=>!D.out[id]&&!D.solved[id]&&D.by[id].length>=D.by[me].length).length}/${D.parts.filter(id=>!D.out[id]&&!D.solved[id]).length}）</p>${waitBtn('不等他們')}</div>`;
       if(D.can(me)){
         const hl=g().len-1-D.hints[me];
-        h+=`<div class="card"><div class="chead"><h2 class="ht">第 ${D.by[me].length+1} 次 · 猜${esc(nameOf(tgt))}的題</h2>${allBtn(D.by[me].length)}</div>${D.by[me].length?`<div class="mine-h" id="mineH">${histHTML(D.by[me])}</div>`:''}<div class="padbox">${slots(false,knownOf(D.by[me],s.len))}${errKey()}${pad(true)}</div>
+        h+=`<div class="card"><div class="chead"><h2 class="ht"><span class="hav">${pxHead({look:lookOf(tgt)})}</span><span class="htx">第 ${D.by[me].length+1} 次 · 猜${esc(nameOf(tgt))}的題</span></h2>${allBtn(D.by[me].length)}</div>${D.by[me].length?`<div class="mine-h" id="mineH">${histHTML(D.by[me])}</div>`:''}<div class="padbox">${slots(false,knownOf(D.by[me],s.len))}${errKey()}${pad(true)}</div>
         <div class="tools">${D.hc?`<button class="btn ghost small tool" id="hintBtn" ${hl<=0||!secretOf(tgt)?'disabled':''}>${uiIcon('bulb')}提示 ×${Math.max(0,hl)}</button>`:''}${D.aN?`<button class="btn ghost small tool" id="mpAngel" ${D.angels[me]>=D.aN?'disabled':''}>${angelIc()}小天使 ×${Math.max(0,D.aN-D.angels[me])}</button>`:''}<button class="btn ghost small tool" id="giveUp">${uiIcon('flag')}放棄</button></div></div>`;
       }
     } else h+=`<div class="card center"><p class="hand">這一局開始時你還沒加入，可以先觀戰，下一局就會一起玩。</p></div>`;
@@ -1127,9 +1156,9 @@ function render(){
   }
   else {
     const top=D.rank.filter(r=>r.place===1);
-    h+=`<div class="card center" style="padding-block:24px"><span class="who" style="align-self:center">第 ${s.round} 局結束</span>
+    h+=`<div class="card center mres" style="padding-block:20px"><span class="rrib">第 ${s.round} 局結束</span>
       <h1>${!top.length?'沒有人猜中':top.length>1?top.map(r=>esc(nameOf(r.id))).join('、')+' 並列第一！':esc(nameOf(top[0].id))+' 獲勝！'}</h1>${podium(D)}</div>
-      <div class="card"><span class="lbl">排名</span><div class="plist">${D.rank.map(r=>`<div class="prow"><span class="pn"><b class="place">${r.place?r.place:'－'}</b>${esc(nameOf(r.id))}${r.id===me?'<span class="pill me">你</span>':''}</span><span class="pc">${r.c?`${r.c} 次猜中${usedTxt(r,D)}`:r.out==='gave'?`放棄（${r.n} 次）`:r.out==='left'?(benchOf(r.id)?'場邊':'已離開'):`${r.n} 次，最高 ${r.best?r.best.A+'A'+r.best.B+'B':'—'}`}</span></div>`).join('')}</div></div>
+      <div class="card"><span class="lbl">排名</span><div class="plist">${D.rank.map(r=>`<div class="prow${r.place&&r.place<=3?' p'+r.place:''}"><span class="pn">${r.place&&r.place<=3?'<i class="crn"></i>':''}<b class="place">${r.place?r.place:'－'}</b>${esc(nameOf(r.id))}${r.id===me?'<span class="pill me">你</span>':''}</span><span class="pc">${r.c?`${r.c} 次猜中${usedTxt(r,D)}`:r.out==='gave'?`放棄（${r.n} 次）`:r.out==='left'?(benchOf(r.id)?'場邊':'已離開'):`${r.n} 次，最高 ${r.best?r.best.A+'A'+r.best.B+'B':'—'}`}</span></div>`).join('')}</div></div>
       <div class="card"><span class="lbl">大家的題目</span><div class="plist">${D.parts.map(id=>`<div class="prow"><span class="pn">${esc(nameOf(id))} 出的題</span><span class="pc"><b class="secret">${esc(secretOf(id)||'？')}</b></span></div>`).join('')}</div></div>`;
     h+=`<button class="btn stk" id="again">回到大廳</button>`;
     h+=board(D, inGame?me:D.parts[0]);
@@ -3050,7 +3079,7 @@ function renderWatch(){
       ${D.P.length<MAXP?`<button class="btn ghost" id="becomePlayer">我也要玩（改成加入玩家）</button>`:''}`;
   } else if(D.status==='over'){
     const top=D.rank.filter(r=>r.place===1);
-    h+=`<div class="card center" style="padding-block:24px"><span class="who" style="align-self:center">第 ${s.round} 局結束</span><h1>${!top.length?'沒有人猜中':top.length>1?top.map(r=>esc(nameOf(r.id))).join('、')+' 並列第一！':esc(nameOf(top[0].id))+' 獲勝！'}</h1>${podium(D)}</div>`;
+    h+=`<div class="card center mres" style="padding-block:20px"><span class="rrib">第 ${s.round} 局結束</span><h1>${!top.length?'沒有人猜中':top.length>1?top.map(r=>esc(nameOf(r.id))).join('、')+' 並列第一！':esc(nameOf(top[0].id))+' 獲勝！'}</h1>${podium(D)}</div>`;
   } else if(D.status!=='playing'){
     h+=`<div class="card center"><h2>${D.status==='secret'?'大家正在出題':'題目分配中'}<span class="dots"></span></h2><p class="hand">出好的題目你都看得到</p></div>`;
   }
@@ -3656,7 +3685,7 @@ function renderSolo(){
     const hl=s.len-1-used, waiting=duel&&(s.cpuBusy||s.chist.length<bossDue(s));
     const meDone=s.hist.some(x=>!x.hint&&x.A===s.len);
     if(duel) h+=`<div class="card vil mini${sayFx()}"><span class="vicon">${vilIcon(vil)}</span><div><p>${esc(vil.n)}：「${esc(vil.says)}」</p></div></div>`;
-    h+=`<div class="card"><div class="chead"><h2 class="ht">${duel?`第 ${s.hist.length+(waiting?0:1)} 回合 · 你猜${esc(vil.n)}的題`:`第 ${s.hist.length+1} 次`}</h2>${allBtn(s.hist.length)}</div>${s.hist.length?`<div class="mine-h" id="mineH">${histHTML(s.hist)}</div>`:''}
+    h+=`<div class="card"><div class="chead"><h2 class="ht">${duel?`<span class="hav">${vilIcon({p:vil.p,c:vil.c})}</span><span class="htx">第 ${s.hist.length+(waiting?0:1)} 回合 · 你猜${esc(vil.n)}的題</span>`:`<span class="htx">第 ${s.hist.length+1} 次</span>`}</h2>${allBtn(s.hist.length)}</div>${s.hist.length?`<div class="mine-h" id="mineH">${histHTML(s.hist)}</div>`:''}
       <div class="padbox">${slots(false,knownOf(s.hist,s.len))}${waiting?`<p class="err wait"><span class="dot"></span>${meDone?`你猜中了！看${esc(vil.n)}能不能追平`:`${esc(vil.n)}思考中…`}</p>`:errKey()}${pad(true,waiting)}</div>
       <div class="tools"><button class="btn ghost small tool" id="hintBtn" ${hl<=0||waiting?'disabled':''}>${uiIcon('bulb')}提示 ×${Math.max(0,hl)}</button><button class="btn ghost small tool" id="soloAngel" ${(s.angels||0)>=3?'disabled':''}>${angelIc()}小天使 ×${3-(s.angels||0)}</button><button class="btn ghost small tool" id="giveUp">${uiIcon('flag')}放棄</button></div></div>`;
     const h0=h;h='';
