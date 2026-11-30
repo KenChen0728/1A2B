@@ -1,0 +1,11 @@
+const L=require('/home/claude/1a2b/tools/lib.js');const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch();const c=await L.ctx(b,{dsf:2,vp:{width:1300,height:1000}});const p=await L.page(c);const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await L.name(p,'測試');await p.waitForTimeout(300);
+await p.evaluate(()=>{const looks=['0.6.14.2.0.0.0','2.0.7.0.3.1.0','4.3.5.1.6.5.0','1.2.15.3.1.0.0','3.8.11.5.0.2.2','0.4.10.4.7.4.0'];
+ const kinds=['stand','win','jump','dodgeL','dodgeR','crouch','hit','shield','walk1','walk2','prone'];let s='';
+ looks.forEach((lk,r)=>kinds.forEach((k,j)=>{const o={look:parseLook(lk),crown:k==='win'};const b=px48Build(o);o.face=b.face;
+   let P;if(k==='stand'){const A=new Map(b.M);b.F[b.face].forEach((v,kk)=>A.set(kk,v));P=pxPaths(A);}else P=px48Act(o,k).P;
+   s+=`<g transform="translate(${j*64} ${r*92})">${P}</g>`;}));
+ const d=document.createElement('div');d.id='gal';d.style.cssText='position:fixed;left:0;top:0;z-index:9999;background:#f3e9d8';
+ d.innerHTML=`<svg viewBox="-4 0 ${11*64+4} ${6*92}" width="${(11*64+8)*1.6}" height="${6*92*1.6}" shape-rendering="crispEdges">${s}</svg>`;document.body.appendChild(d);});
+await p.waitForTimeout(300);await (await p.$('#gal')).screenshot({path:'/tmp/actgal.png'});console.log(errs);await b.close();})();
