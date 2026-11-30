@@ -722,6 +722,7 @@ header.home{display:flex;flex-direction:column;align-items:center}
 .peekrow .peek .bic{width:20px;height:20px;display:inline-flex}
 .peekrow .peek .bic svg{width:100%;height:100%}
 /* 舞台：像素舞台背景畫在 SVG 裡（stageBg），這裡只留圓角和外框（outline 畫在圖上面） */
+svg.podium .nplate{pointer-events:none}
 .card:not(.homehero) svg.stage.stbg,svg.podium{border-radius:12px;outline:3px solid var(--ol);outline-offset:-2px;background:#7a488c}
 .vsl .vsn,.vsr .vsn{display:block;width:max-content;max-width:96%;margin:2px auto 0;padding:3px 14px 4px;border-radius:6px;background:#e8364a;color:#fff;font:700 15px/1.2 Cubic11,sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.35);box-shadow:0 0 0 2.5px var(--ol),0 3px 0 2.5px var(--ol);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vsr .vsn{background:#2f86e6}
@@ -809,7 +810,7 @@ try{
 </script>
 <script>
 const app=document.getElementById('app');
-const APP_VERSION='2026.11.30-6';
+const APP_VERSION='2026.11.30-7';
 /* 房間資料格式的版本：資料結構沒變就不要動它，新舊版手機才能同房。ROOM_MIN 以前的房間格式不確定，不接。 */
 const ROOM_VER='2026.11.05-6', ROOM_MIN='2026.11.03-2';
 const MAXP=8, CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1938,21 +1939,23 @@ function stRGB(h){return ST_RGB[h]||(ST_RGB[h]=[parseInt(h.slice(1,3),16),parseI
 function stBgURL(Wc,Hc,ft){const key=Wc+'|'+Hc+'|'+ft;let u=ST_IMG.get(key);if(u)return u;
   const cv=document.createElement('canvas');cv.width=Wc;cv.height=Hc;const g=cv.getContext('2d'),I=g.createImageData(Wc,Hc),A=I.data;
   const set=(x,y,c,p)=>{if(c==='.'||x<0||y<0||x>=Wc||y>=Hc)return;const v=stRGB(p[c]),i=(y*Wc+x)*4;A[i]=v[0];A[i+1]=v[1];A[i+2]=v[2];A[i+3]=255;};
-  /* 背景布：最上面 20 行用布褶補滿，第 1 行（布頂）放在第 20 行，燈泡就會掛在垂幔下面；太高時布褶循環 */
-  const B=PXST.bk,BR=stR(B),bx0=(Wc-B.w)>>1;
-  for(let y=0;y<Math.min(Hc,ft+6);y++){let sy=y<20?20+y:y-19;if(sy>61)sy=40+(sy-40)%22;
+  /* 11/30 驗收後：垂幔往上收 12 行、左右布幕往外推 14 格，讓出角色的活動空間；高度變化時一律「重複」布褶和木板，不拉伸 */
+  const VY=12,CO=14;
+  /* 背景布：布頂（第 1 行）放在第 20−VY 行，燈泡掛在垂幔下面；上面用布褶補，往下布褶循環 */
+  const B=PXST.bk,BR=stR(B),bx0=(Wc-B.w)>>1,b0=20-VY;
+  for(let y=0;y<Hc;y++){let sy=y<b0?20+y:y-b0+1;if(sy>61)sy=40+(sy-40)%22;
     for(let x=0;x<Wc;x++){let sx=x-bx0;if(sx<8||sx>=B.w-8)sx=8+((sx-8)%(B.w-16)+(B.w-16))%(B.w-16);set(x,y,BR[sy][sx],B.p);}}
-  /* 地板：木板 33 行依深度拉長或壓扁，前緣 12 行固定 */
+  /* 地板：最後面 13 行固定（斜邊），往前每 20 行一組木板循環、最前面一組對齊前緣；前緣 12 行固定 */
   const F=PXST.fl,FR=stR(F),fx0=(F.w-Wc)>>1,D=Hc-12-ft;
-  for(let r=0;r<D;r++){const sr=Math.min(32,Math.floor(r*33/D));for(let x=0;x<Wc;x++)set(x,ft+r,FR[sr][x+fx0]||'.',F.p);}
+  for(let r=0;r<D;r++){const sr=r<13&&D>=33?r:32-((D-1-r)%20);for(let x=0;x<Wc;x++)set(x,ft+r,FR[sr][x+fx0]||'.',F.p);}
   for(let i=0;i<12;i++)for(let x=0;x<Wc;x++)set(x,Hc-12+i,FR[33+i][Math.min(F.w-1,x+fx0)],F.p);
-  /* 左右布幕：上面 6 行、綁帶以下 60 行固定，中間的布褶伸縮 */
+  /* 左右布幕：上面 13 行、第 21 行以下（往綁帶收的布和下襬）固定；中間第 13～20 行布邊是直的，不夠高時循環這 8 行，太矮時少畫 */
   const cur=(C,ox)=>{const R=stR(C),h=Hc-8;
-    for(let y=0;y<h;y++){const sy=h>=74?(y<6?y:y>=h-60?38+y-(h-60):6+Math.floor((y-6)*32/(h-66))):Math.floor(y*C.h/h);
-      for(let x=0;x<C.w;x++)set(ox+x,y,R[sy][x],C.p);}};
-  cur(PXST.cL,0);cur(PXST.cR,Wc-PXST.cR.w);
+    for(let y=0;y<h;y++){const sy=y<13?y:h>=90?(y>=h-77?21+y-(h-77):13+(y-13)%8):21+(y-13)+(90-h);
+      for(let x=0;x<C.w;x++)set(ox+x,y,R[Math.min(C.h-1,sy)][x],C.p);}};
+  cur(PXST.cL,-CO);cur(PXST.cR,Wc-PXST.cR.w+CO);
   const V=PXST.val,VR=stR(V),vx0=(V.w-Wc)>>1;
-  for(let y=0;y<V.h;y++)for(let x=0;x<Wc;x++)set(x,y,VR[y][x+vx0],V.p);
+  for(let y=VY;y<V.h;y++)for(let x=0;x<Wc;x++)set(x,y-VY,VR[y][x+vx0],V.p);
   g.putImageData(I,0,0);
   const K=4,c2=document.createElement('canvas');c2.width=Wc*K;c2.height=Hc*K;const g2=c2.getContext('2d');g2.imageSmoothingEnabled=false;g2.drawImage(cv,0,0,Wc*K,Hc*K);
   u=c2.toDataURL('image/png');if(ST_IMG.size>12)ST_IMG.clear();ST_IMG.set(key,u);return u;}
@@ -1969,6 +1972,11 @@ function stSprite(d){if(!d._M){const M=new Map();stR(d).forEach((row,y)=>{for(le
 if(!PX48.face.ko)PX48.face.ko=PXPOSE.ko;
 function px48Pose(o,kind){const b=px48Build({look:o.look,face:'ko'}),key='pose|'+kind+(o.gave?'g':'');b.poses=b.poses||{};let r=b.poses[key];if(r)return r;
   const Pd=PXPOSE[kind],M=new Map(),pal=b.pal;
+  /* 長髮、馬尾、雙馬尾：下巴以下的頭髮（含外框）先畫在身體後面，到地面為止，不切平 */
+  const HC=new Set([pal.q,pal.H,pal.h,pal.g]),tail=new Map();
+  b.M.forEach((c,k)=>{const i=k.indexOf(','),x=+k.slice(0,i),y=+k.slice(i+1);if(y>52&&y<=Pd.bot&&(x<24||x>38)&&HC.has(c))tail.set(k,c);});/* 中間是領口（顏色和最亮的髮色一樣），不算頭髮 */
+  tail.forEach((c,k)=>{const i=k.indexOf(','),x=+k.slice(0,i),y=+k.slice(i+1);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const q=(x+dx)+','+(y+dy);if(y+dy<=Pd.bot&&!tail.has(q)&&b.M.get(q)==='#1d1524')M.set(q,'#1d1524');});});
+  tail.forEach((c,k)=>M.set(k,c));
   stR(Pd).forEach((row,y)=>{for(let x=0;x<row.length;x++){const c=row[x];if(c!=='.'&&pal[c])M.set((Pd.x0+x)+','+(Pd.y0+y),pal[c]);}});
   b.M.forEach((c,k)=>{const y=+k.slice(k.indexOf(',')+1);if(y<=52||(y===53&&c==='#1d1524'))M.set(k,c);});
   b.F.ko.forEach((c,k)=>M.set(k,c));
@@ -1979,7 +1987,7 @@ function svgPose(x,yb,o,kind,s,flip,i,fx){const P=px48Pose(o,kind),u=PXS/3*s,f=f
   const hx=31.5;let ex='';
   if(fx==='dizzy'){const Z=PXFX2.dizzy;ex+=`<g class="dzz"><g transform="translate(${hx-Z.w/2} ${P.top+5-Z.h})">${stSprite(Z)}</g></g>`;}
   if(fx==='bump'){const Z=PXFX2.bump;ex+=`<g transform="translate(${hx-2} ${P.top+11-Z.h})">${stSprite(Z)}</g>`;}
-  let sp='';if(fx==='splat'){const Z=PXFX2.splat;sp=`<g transform="translate(${kind==='prone'?P.x1-8:P.x1-20} ${P.bot+1-Z.h+2})">${stSprite(Z)}</g>`;}
+  let sp='';if(fx==='splat'){const Z=PXFX2.splat;const inL=(x>180)!==!!flip;sp=`<g transform="translate(${inL?P.x0-Z.w+14:P.x1-14} ${P.bot+1-Z.h+3})">${stSprite(Z)}</g>`;}
   const hd=`<rect class="hd" x="${flip?x-(54-P.cx)*u:x+(9-P.cx)*u}" y="${yb+(12-P.bot-1)*u}" width="${45*u}" height="${42*u}" fill="none"/>`;
   return `<g class="squish" ${o.who?`data-who="${esc(o.who)}"`:''} style="animation-delay:${(i||0)*.2}s"><g transform="${T}" shape-rendering="crispEdges">${sp}${P.P}${ex}</g>${hd}</g>`;}
 /* 頭像：lim＝只畫到第幾行（配件看到領口、鬍子看到下巴） */
@@ -2243,31 +2251,35 @@ function stageSVG(list,opt){opt=opt||{};
     const st=p.tag?TAGST[p.tag[0]]||'':'', back=q.row===0;
     pl+=namePlate(q.x,q.feet+(back?9:11),p.name,{st,me:isMe&&!p.noyou&&n>1,fs:back?8.5:n>4?9:10,max:back?3:n>4?4:6,title:true});});
   /* 舞台背景（首頁除外）：地板後緣在最後排腳底上面 14 格 */
-  const bg=list.length===1&&list[0].id==='home'?'':stageBg(L.W,0,L.H,Math.min(...L.P.map(q=>q.feet))-14*PXS/3);
+  const bg=list.length===1&&list[0].id==='home'?'':stageBg(L.W,0,L.H,Math.min(...L.P.map(q=>q.feet))-20*PXS/3);
   return `<svg class="stage${bg?' stbg':''}${opt.lob&&n>4?' lob':''}" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="玩家角色">${bg}${out}${pl}</svg>`;
 }
 /* 結算（11/30 選 C）：舞台背景＋金色頒獎台（星星麥穗）站贏家、名字布條在台面前緣；輸家用敗北姿勢（正面撲倒為主，兩側斜向側倒、前排無力坐倒），頭頂暈眩星星，允許局部重疊
    [x, 貼地位置（相對 ground）, 姿勢, 左右翻]；魔王輸了暫時沿用舊的倒地圖 */
-const LOSE_SLOTS=[[64,-42,'side',0],[296,-42,'side',1],[36,-8,'sit',0],[324,-8,'sit',1],[106,-12,'prone',1],[254,-12,'prone',0],[180,-2,'prone',0]];
-const LOSE_BIG=[[74,-18,'prone',0],[286,-18,'prone',1]];
+const LOSE_SLOTS=[[70,-64,'side',0],[290,-64,'side',1],['L',-6,'sit',0],['R',-6,'sit',1],[38,-34,'prone',1],[322,-34,'prone',0],[326,-2,'prone',1]];
+const LOSE_BIG=[[66,-30,'prone',0],[294,-30,'prone',1]];
+/* 敗北特效輪流：暈眩星星、腫包、番茄汁、沒有，不是每個人都一樣 */
+const LOSE_FX=['dizzy','splat','bump','dizzy','none','splat','bump'];
 function scene(ws,ls,line,label,opt){ opt=opt||{};
   const W=360, ground=246, big=ls.length<=2, u=PXS/3, SL=big?LOSE_BIG:LOSE_SLOTS;
+  /* 頒獎台寬度先算好：前排坐倒的人放在台子左右外側（贏家多、台子變寬時跟著往外） */
+  const pwc=Math.min(212,Math.max(72,Math.round((64*ws.length+34)/u))), pw=pwc*u, side=Math.min(150,pw/2+24);
   let gs='', pl='';
   ls.map((p,i)=>({p,i,sl:SL[i%SL.length],lap:Math.floor(i/SL.length)}))
     .sort((a,b)=>a.sl[1]-b.sl[1])
-    .forEach(({p,i,sl,lap})=>{const x=sl[0]+(lap?(sl[0]<180?18:-18):0),yb=ground+sl[1]-lap*6;
-      if(!p.prop&&px48Use({look:p.look}))gs+=svgPose(x,yb,{look:p.look,who:p.who,gave:p.gave},sl[2],big?.8:ls.length>4?.58:.66,!!sl[3],i,i%2?'bump':'dizzy');
+    .forEach(({p,i,sl,lap})=>{const x0=sl[0]==='L'?W/2-side:sl[0]==='R'?W/2+side:sl[0],x=x0+(lap?(x0<180?18:-18):0),yb=ground+sl[1]-lap*6;
+      if(!p.prop&&px48Use({look:p.look}))gs+=svgPose(x,yb,{look:p.look,who:p.who,gave:p.gave},sl[2],big?.8:ls.length>4?.58:.66,!!sl[3],i,LOSE_FX[i%LOSE_FX.length]);
       else gs+=svgLying(x,yb-14,'',p.color,!!sl[3],i,p.gave,p.prop,p.look,p.who,big?4:3,true);
       pl+=namePlate(x,yb+8,p.name,{fs:8.5,max:4,title:true});});
-  /* 頒獎台 42 格高、台面 0～12 行（贏家腳踩第 7 行），名字布條蓋在台面前緣（11～21 行），星星露出來 */
-  const n=ws.length, pwc=Math.min(212,Math.max(72,Math.round((64*n+34)/u))), pw=pwc*u, podTop=ground-2-42*u, layerTop=podTop+7*u;
+  /* 頒獎台 42 格高、台面 0～12 行（贏家腳踩第 7 行），名字布條在正面中間（第 29 行），不擋台面和腳 */
+  const n=ws.length, podTop=ground-2-42*u, layerTop=podTop+7*u;
   let w='', topY, bx, by;
   const pod=`<ellipse cx="${W/2}" cy="${ground-2}" rx="${pw/2+6}" ry="6" fill="#000" opacity=".18"/><g class="podbox">${stPodium(W/2,podTop,pwc)}</g>`;
   if(n){
     const wstep=Math.min(64,(pw-30)/n), wx0=W/2-wstep*(n-1)/2;
     ws.forEach((p,i)=>{w+=svgWinner(wx0+i*wstep,layerTop,'',p.color,i,p.boss,p.prop,p.look,p.who,p.tg,.9);});
     const names=ws.map(p=>p.name).join('、');
-    pl=`<g class="nplate"><rect x="${W/2-pw/2+10}" y="${podTop+11*u}" width="${pw-20}" height="18" rx="9" fill="#e8364a" stroke="#1d1524" stroke-width="2"/><text x="${W/2}" y="${podTop+11*u+13}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="Cubic11,sans-serif" ${[...names].length>7?`textLength="${pw-36}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(names)}</text></g>`+pl;
+    pl=`<g class="nplate"><rect x="${W/2-pw/2+10}" y="${podTop+29*u-9}" width="${pw-20}" height="18" rx="9" fill="#e8364a" stroke="#1d1524" stroke-width="2"/><text x="${W/2}" y="${podTop+29*u+4}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="Cubic11,sans-serif" ${[...names].length>7?`textLength="${pw-36}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(names)}</text></g>`+pl;
     topY=layerTop-124-46; bx=W/2-60; by=topY+2; opt._tx=wx0;
   } else { topY=podTop-50; bx=W/2-50; by=topY+4; }
   /* 每個字的寬度：中文 13.5、英文數字 7、空白 4.5。全用中文寬度時，英文會被拉開變成「a l l  p a s s」 */
@@ -2278,7 +2290,7 @@ function scene(ws,ls,line,label,opt){ opt=opt||{};
   const bubble=`<g class="bbody"><rect x="${bx}" y="${by}" width="${bw}" height="28" rx="12" fill="#fff"/><text x="${bx+10}" y="${by+19}" font-size="13" fill="#1b2331" stroke="#1b2331" stroke-width=".55" font-family="Cubic11,sans-serif" textLength="${tw}" lengthAdjust="spacingAndGlyphs">${esc(line)}</text></g><path class="btail" d="M${tx} ${by+26} l-6 11 l12 -11z" fill="#fff"/>`;
   const bfor=ws.length===1&&ws[0].who?` data-for="${esc(ws[0].who)}" data-bx="${bx}" data-bw="${bw}" data-tx="${tx}"`:'';
   const vbTop=topY-18;
-  return `<svg class="podium" ${opt.ai?`data-ai="${esc(opt.ai)}" data-aik="${esc(label+line)}"`:''} viewBox="0 ${vbTop} ${W} ${ground+14-vbTop}" role="img" aria-label="${esc(label)}">${stageBg(W,vbTop,ground+14,ground-70)}${pod}${gs}<g class="dropin">${w}</g>${pl}<g class="bubin"${bfor}>${bubble}</g></svg>`;
+  return `<svg class="podium" ${opt.ai?`data-ai="${esc(opt.ai)}" data-aik="${esc(label+line)}"`:''} viewBox="0 ${vbTop} ${W} ${ground+14-vbTop}" role="img" aria-label="${esc(label)}">${stageBg(W,vbTop,ground+14,ground-88)}${pod}${gs}<g class="dropin">${w}</g>${pl}<g class="bubin"${bfor}>${bubble}</g></svg>`;
 }
 function podium(D){
   if(!D.parts.length)return'';
