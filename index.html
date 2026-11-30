@@ -376,7 +376,10 @@ textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--li
 .wtip{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}.wtip b{color:var(--fg)}
 .gv .gvs{display:flex;align-items:baseline;gap:10px}
 .minighost{position:fixed;width:54px;transform:translate(-50%,-50%);pointer-events:none;animation:mghost 1.6s ease-out forwards}
-.minighost svg{width:100%;height:auto;display:block}
+.minighost svg{width:100%;height:auto;display:block;animation:gwob .5s steps(2,end) infinite}
+@keyframes gwob{0%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.angelcard .aimg svg{animation:abob 1.4s steps(2,end) infinite}@keyframes abob{50%{transform:translateY(-3px)}}
+.ghostov .gbody svg{animation:gwob 1s steps(2,end) infinite}
 @keyframes mghost{0%{opacity:0;transform:translate(-50%,0) scale(.4)}25%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-180%) scale(1.2)}}
 .ghostov{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 45%,rgba(30,36,52,.55),rgba(6,8,14,.9));animation:gfade .25s ease;touch-action:none}
 .ghostov.out{transition:opacity .6s ease;opacity:0}
@@ -387,7 +390,7 @@ textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--li
 @keyframes gfade{from{opacity:0}}
 @keyframes gswoop{0%{transform:translateY(70vh) scale(.3) rotate(-20deg)}22%{transform:translateY(0) scale(1.08) rotate(6deg)}35%{transform:scale(1) rotate(-4deg)}50%{transform:translateX(-14px) rotate(4deg)}65%{transform:translateX(14px) rotate(-4deg)}80%{transform:translateX(0) scale(1.02)}100%{transform:translateY(-8vh) scale(1.05)}}
 @keyframes gboo{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.2);opacity:1}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.ghostov .gbody,.ghostov .gboo,.minighost{animation:none}}
+@media (prefers-reduced-motion:reduce){.ghostov .gbody,.ghostov .gboo,.minighost,.minighost svg,.ghostov .gbody svg,.angelcard .aimg svg{animation:none}}
 .namecard{max-width:400px;width:100%;margin:12vh auto 0;box-sizing:border-box}
 .namecard .err:empty{display:none}
 .homemenu{display:flex;flex-direction:column;gap:12px}
@@ -440,9 +443,9 @@ textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--li
 /* 被丟中：整個螢幕疊一層半透明特效，手指照樣按得到下面的鍵盤；在側邊按鈕和抽屜下面，不擋丟東西 */
 .hitl{position:fixed;inset:0;pointer-events:none;z-index:29;overflow:hidden}
 .hs{position:absolute;pointer-events:none;line-height:0}.hs svg{display:block;width:100%;height:100%}
-.hs.drip{opacity:.72;animation:hsIn .12s steps(2,end),hsDrip 1.1s steps(6,end) 1.8s forwards}
+.hs.drip{opacity:.72;animation:hsIn .12s steps(2,end),hsDrip .8s steps(5,end) 1.2s forwards}
 .hs.drip.egg{opacity:.66}
-.hs.soot{opacity:.62;animation:hsShake .3s steps(4,end),hsFade 1s steps(5,end) 2s forwards}
+.hs.soot{opacity:.62;animation:hsShake .3s steps(4,end),hsFade .7s steps(4,end) 1.3s forwards}
 .hs.boomx{animation:hsBoom .45s steps(4,end) forwards}
 .hs.puff{opacity:.55;animation:hsPuff 1.2s steps(6,end) forwards}
 .hs.sole{opacity:.5;animation:hsStamp .12s steps(2,end),hsFade .8s steps(4,end) 1.6s forwards}
@@ -820,7 +823,7 @@ try{
 </script>
 <script>
 const app=document.getElementById('app');
-const APP_VERSION='2026.12.01-4';
+const APP_VERSION='2026.12.01-5';
 /* 房間資料格式的版本：資料結構沒變就不要動它，新舊版手機才能同房。ROOM_MIN 以前的房間格式不確定，不接。 */
 const ROOM_VER='2026.11.05-6', ROOM_MIN='2026.11.03-2';
 const MAXP=8, CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -2218,9 +2221,11 @@ function vsRoom(s,D,C,inGame){
     sub:C?`全隊 ${ids.length} 人 VS ${v.n}`:`你要猜 ${nameOf(tg)}`,
     ros:ids.length>(C?1:2)?ids.map(id=>({name:nameOf(id),look:lookOf(id),ok:ok(id),txt:ok(id)?'好了':unseen(id)?'離線':'載入中'})):null});
 }
-const angelIc=()=>`<span class="uii">${angelSVG()}</span>`;
-function ghostSVG(){return pxIcon(PX_GHOST,{W:'#f4f6fb',w:'#c9d1e2',K:'#1e1b2e',C:'#ffb3c1'});}
-function angelSVG(){return pxIcon(PX_ANGEL,{Y:'#ffd34d',y:'#e0a800',W:'#ffffff',w:'#d9e2f2',H:'#f2c94c',S:'#ffe0c2',K:'#1e1b2e',C:'#ff9a9a',R:'#fff4c2',r:'#e9d58a'});}
+const angelIc=()=>`<span class="uii">${PX_UI.angel?pxIcon(PX_UI.angel[0],PX_UI.angel[1]):angelSVG()}</span>`;
+/* 12/01 觀戰幽靈、小天使（08_動作狀態設定稿像素化，design/ga/） */
+const PXGA={"ghost":{"r":".57|.24X11.22|.20X18.19|.18X8jb6X8.16|.17X5bc12gX7.14|.16X4jc17bX4.14|.15X4c21bX4.12|.14X3bc23bX3.12|.13X3bc25bX3.11|.12X4c27X4.10|.12X3c29X3.10|.11X3fc30X2.10|.11X3c31X3.9|.11X2c5j2c26X2.9|.10X3c4X4c10X4c11X3.8|.10X3c4X4c10X4c11X3.8|.10X3c4X4c10X4c11X3.8|.10X2ac4X4c10X4c11jX2.8|.4X4.2X2c5X3jc10X4c12X2.8|.3X6.X2c5aXac11jX2gc12X2.8|.2X10e5c18e2c10X2.8|.X3c4X4e6c4X2d4Xc5e5c8X2.8|.X2jc9e5c4Xd5Xc5e5c5h2cXcX.7|.X2c10e4c5Xd5Xc5e5c5h2X3.8|.X2jc18Xd5bc6e2c8hX5.6|.X3c19Xe3ic19bX5.4|.X4c19adgc22X6.2|.2X4c45jX4.|.3X3jc4hc41X3.|.4X4c3hc41aX2.|.5X3jcha2c40jX2.|.6X7c39aX3.|.7X6c35h3fX4.|.10X3c29hgch5X5.2|.11X2c31aX9.3|.11X3c29h2cX6.5|.11X3bc29hcXaX.8|.12X3c31X2.9|.12X3jc30X2.9|.13X3c30X2.9|.14X2ac29X3.8|.14X3jc5gac21X3.8|.15X4c3hfXc22X3.7|.16X4hciX3c20hX5.5|.16X11c8hc10hcX5.4|.18X10h2c6hc11hfX3.4|.20X3.2X4bh2c3X3chc11X2.4|.26X6fbX5h3c3h4X4.4|.28X13ah2chgX4bX.4|.29X6.2X15.5|.39X10.8|.42X2.13|.57","p":{"c":"#f6f7fc","a":"#a7a4ac","j":"#08030a","b":"#150e17","g":"#7c777f","f":"#352f36","h":"#dfe3f0","e":"#f6b0bc","d":"#e4707e","i":"#5e535a","X":"#1d1524"}},"angel":{"r":".77|.35X12.30|.31X21.25|.29X10bn3bX10.23|.27X6na11h2laX7.21|.11X3.12X4na4hf3g4f3g3h2gbX4.20|.9X2m3X2.10X3a3g2b2X11bjfh3gX4.19|.9Xm4jX.10X2ahagfX4ba6eX5f2hf2X3.19|.9Xm4jX.10X2bgfgdX3a11eX3g2f2X3.19|.9Xm4jX.10X3f2ha2X16ah2f2X3.19|.9Xm4jX.11X3bf2hah2ab8a2h2gjf2X4.19|.9Xm4jX.11X6bfg3h2a3g3fhf2jbX5.20|.9Xm4hX.13XbX5nc3ncfi2fiX9.21|.9Xjm3X.15XeX19baX.23|.9X2j3X.13X8b6X9bX.24|.11X4.11X6bhg10f2g2bX6.22|.25X4bh2g13f5dnX5.20|.24X4h2g17fg2f3iX4.19|.23X3bh2g22f3bX4.18|.9X.12X3bahgfg18fg2f5X3.18|.6X4.11X4ahgh3g3h2g12f2gf3gflX3.17|.5X6.10X3ahgh2g2fbh3g18f3lX3.16|.5X7.5X2.X3h2fg5bXhg9fg2h4g3f4jX3.16|.4XaXgmX4.X3baXaXng2f3g3X2g9cXg4h2f7jcX2.16|.5X2gm2X10bXdgf2gf3dX2bg6f2cXg4f4gf5jX7.11|.4X2bgm3X5bX5g2f2gf2lXbcXcg4f2cX3fgf2gf2g2f4jX7.11|.4X3fgm3ig2fmjX3f7cXbcdX2f2jf3X2cXbfg3f7j2cX2lcX3.10|.4X3fgfm3fm3nX3f3jclX3dh2dX3f2iX2d2cXf2g2f3gf4jcX2f2cX2.10|.3XbX2fhgm7X4f2jlX3c2h4dbX4ld4bXf4jf8if3gXbX.9|.2X4aghgm7X4fjX3lcdh8c4d5X3cj2f13X2.10|.X3bh2g3m6X5j2Xc3h17d4X4f11jlX2.10|.X2gfm12X4j2Xkh4bh14bh3cdcXif6j5cX2.10|.Xfm14lX4iXh4X3h11bX2bh4dbXc2j8cX3.10|.X2m15X6h4X3h11X4h5dX2inlbj4cX4.10|.X5im11iX2dX2ah2aX3dh9aX4ah5X7cjX5.11|.2X5gfm5i2m2iX2dX2h4X3dh9aX4ah5X4hbX2lX2aX.12|.4XaXim4X8bdX2dh2aX3h11X4h6X3dh2aX2bX2.13|.5X3m4X2cbX2bXhdXbd3hdXbh11aX2ehdh4X3c2h2X2bX2.13|.6X2m3X3c2X2aXdnXd6h5a6h4a2d4h2d2c2dh2X2kXbX3.10|.6X2fmX5cX2aX4d6h3aX7h5d6h3c2h3X14.4|.6X3bX5bcX2aX3d5h4aXc5Xh5d7cdh5X4b2X10.2|.6X6.2X2liXb2X2bdh7abc4dXah5d5c2bhd2hX2a12X4.|.7X4.3X3lX6cdh7aXd5h10d2cX6a14bX2.|.15X6bX3d2h8ic2dh10c3X6a16X2.|.14X3h3XbaX3dch18d2c3X3lXba16bX2.|.14X2ah3bXh2X5edh6dh7d2cbX6ba17X3.|.14X2bh4Xh2a2X7b8hb2X10a18X3.2|.14X3ah2dXda5hbX15d4kX3ea15eX4.3|.15X2bhd2Xda5hdcd2bX2b4X2b2d6aX3ea11eX6.4|.15X7bh6dcdhdaXdc2iXdcda8X3a12X3bX.5|.16X4b2Xbh5da6Xb3ha12bX2a12X3.6|.19X2lX2d5ia17da7X2a3ea7X3.6|.19X2bcX2id2Xa18dha7X3aeXbea3X4.6|.20X2lX6a18dkha5cb2X2aX9.7|.20X4ibX2a19hbh2a3hchaX11.8|.21X4aX2a20dX2h3lh3dX6.12|.21X3.X3a20dcX2d3h2d2X2.16|.22X.2X2a21d2bX2icd4X2.16|.24X3a22dhnX3ldbX3.16|.23X3ba22h3X8.17|.23X3a24hd2X3aX2.18|.23X2ba24h2d2X3.20|.23X2bha22h2d3X2.21|.23X4bah2a15h3dhbX4.21|.24X7ba12h3bX8.21|.25X28.24|.29XaX2db3X6b2c2dX3.26|.30X3d3c2X2eX2c4dX3.26|.31X3d3cX2aX2bd4X3.26|.31X4hdbX6h2dkX3.26|.32X4bX3.2X8.27|.34X5.4XbX2bX.28|.35X3.6X4.29|.77","p":{"a":"#f7ecd5","e":"#b2abaa","b":"#0c0407","n":"#221312","h":"#fadbae","l":"#a67c58","f":"#f9c85e","g":"#fbdc77","m":"#f8ce14","j":"#e7a444","d":"#f0b59a","k":"#73635c","c":"#df9775","i":"#523a2a","X":"#1d1524"}}};
+function ghostSVG(){return pxIcon(stR(PXGA.ghost),PXGA.ghost.p);}
+function angelSVG(){return pxIcon(stR(PXGA.angel),PXGA.angel.p);}
 const LOOK={
  skin:['#ffd8b4', '#fdc593', '#fcb37c', '#f2a56b', '#c2754b'],
  shirt:['#fdd233', '#5cbb43', '#fc848c', '#7bc3fd', '#bcabfb', '#fd9442', '#54A49C', '#b4da3b', '#fcfcfd', '#7492aa'],
@@ -3213,11 +3218,12 @@ function screenHit(item){
   const put=(cls,html,x,y,w,h,life,st)=>{const d=document.createElement('div');d.className='hs '+cls;d.innerHTML=html;
     d.style.cssText=`left:${Math.round(x-w/2)}px;top:${Math.round(y-h/2)}px;width:${Math.round(w)}px;height:${Math.round(h)}px;${st||''}`;L.appendChild(d);setTimeout(()=>d.remove(),life);return d;};
   const spot=()=>[rn(.12,.88)*W,rn(.14,.84)*H];
-  const big=L.querySelectorAll('.hs.drip,.hs.soot,.hs.sole');if(big.length>7)[...big].slice(0,big.length-7).forEach(n=>n.remove());
-  if(item==='tomato'||item==='egg'){const z=Math.round(rn(.36,.5)*S),[x,y]=spot();put('drip '+item,pxSvg(item==='tomato'?'stom':'segg',z),x,y,z,z,3000);}
+  /* 11/30 決定：約 2 秒消失、大塊的同時最多 4 塊；12/01 換成新版像素圖（番茄汁、蛋液、焦黑加煙） */
+  const big=L.querySelectorAll('.hs.drip,.hs.soot,.hs.sole');if(big.length>3)[...big].slice(0,big.length-3).forEach(n=>n.remove());
+  if(item==='tomato'||item==='egg'){const z=Math.round(rn(.36,.5)*S),[x,y]=spot();put('drip '+item,pxSvg(item==='tomato'?'tomato':'egg',z),x,y,z,z,2000);}
   else if(item==='bomb'){const [x,y]=spot(),b=Math.round(S*.42);put('boomx',pxSvg('boom',b),x,y,b,b,500);
     /* 炸過的地方灰灰的：爆炸中心一塊，再隨機兩塊，各冒幾縷煙 */
-    [[x,y],spot(),spot()].forEach(([sx,sy],i)=>{const z=Math.round((i?rn(.42,.56):rn(.6,.75))*S);put('soot',pxSvg('smud',z),sx,sy,z,z*.8,3100);
+    [[x,y],spot(),spot()].forEach(([sx,sy],i)=>{const z=Math.round((i?rn(.42,.56):rn(.6,.75))*S);put('soot',pxSvg('soot',z),sx,sy,z,z*.8,2000);
       for(let k=0;k<2;k++)put('puff',pxSvg('puff',22),sx+rn(-z*.3,z*.3),sy-z*.2,22,22,1300,`animation-delay:${(i*.12+k*.25).toFixed(2)}s`);});}
   else if(item==='slipper'||item==='hammer'){/* 第一人稱：拖鞋／鐵盆從遠處越飛越大撞上臉，撞到就眼前一黑、眼冒金星 */
     const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,[x,y]=[rn(.3,.7)*W,rn(.3,.55)*H],z=Math.round(S*.75);
