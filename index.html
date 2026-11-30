@@ -725,6 +725,11 @@ header.home{display:flex;flex-direction:column;align-items:center}
   radial-gradient(circle at 12% 18%,#ffe27a 0 2px,transparent 3px) 0 0/40px 100%,
   linear-gradient(180deg,#b9a3ee 0,#d9c9fb 62%,#e2b27a 62%,#d49a5c 100%);
   border-radius:14px;box-shadow:inset 0 0 0 3px var(--ol),inset 13px 0 0 #e0564a,inset -13px 0 0 #e0564a}
+.vsl .vsn,.vsr .vsn{display:block;width:max-content;max-width:96%;margin:2px auto 0;padding:3px 14px 4px;border-radius:6px;background:#e8364a;color:#fff;font:700 15px/1.2 Cubic11,sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.35);box-shadow:0 0 0 2.5px var(--ol),0 3px 0 2.5px var(--ol);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vsr .vsn{background:#2f86e6}
+@media (min-height:701px){.homehero svg.stage{max-height:max(116px,calc(var(--app-h,100dvh) - 652px))}}
+@media (min-height:701px) and (max-height:780px){.card:not(.homehero) svg.stage{max-height:128px}}
+@media (max-height:700px){.podium{max-height:200px}}
 </style>
 </head>
 <body>
@@ -804,7 +809,7 @@ try{
 </script>
 <script>
 const app=document.getElementById('app');
-const APP_VERSION='2026.11.30-2';
+const APP_VERSION='2026.11.30-3';
 /* 房間資料格式的版本：資料結構沒變就不要動它，新舊版手機才能同房。ROOM_MIN 以前的房間格式不確定，不接。 */
 const ROOM_VER='2026.11.05-6', ROOM_MIN='2026.11.03-2';
 const MAXP=8, CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -2032,7 +2037,7 @@ const loaderHTML=t=>`<div class="loader"><div class="ltrack">${walkSVG()}</div><
 /* 開打前的對決畫面。一個人玩：跑進度條，點一下可以跳過。多人：等每個人連上，好了才上色，由 vsRoom 跟著房間狀態更新 */
 const VS_MS=2600, VS_STUCK=7000;
 let vsT=0, vsS=null, vsLoadK='', vsLoadAt=0, extending=0;
-const vsPic=c=>`<svg viewBox="0 0 120 124" aria-hidden="true">${charSVG(60,120,c.name||'',c.color||'#9aa3b5',px48Use(c)?Object.assign({scale:.88},c):c)}</svg>`;
+const vsPic=c=>`<svg viewBox="0 0 120 124" aria-hidden="true">${charSVG(60,120,'',c.color||'#9aa3b5',px48Use(c)?Object.assign({scale:.88},c):c)}</svg>${c.name?`<b class="vsn">${esc(c.name)}</b>`:''}`;
 const vsEase=t=>t<.35?t*1.7:t<.6?.595+(t-.35)*.4:.695+(t-.6)*.7625;
 function vsOff(){clearInterval(vsT);vsS=null;const el=document.getElementById('vsM');if(el){el.hidden=true;el.innerHTML='';el.onclick=null;}}
 function vsTick(){const S=vsS,el=document.getElementById('vsM');if(!S||!el)return;const now=Date.now(),t=S.until>S.t0?Math.min(1,Math.max(0,(now-S.t0)/(S.until-S.t0))):1;
@@ -2098,7 +2103,7 @@ function openLook(){
     const sw=k=>LOOK[k].map((c,i)=>`<button type="button" class="sw ${cur[k]===i?'on':''}" data-k="${k}" data-i="${i}" style="background:${c}" aria-label="顏色 ${i+1}"></button>`).join('');
     const th=k=>LOOK[k].map(([,lb],i)=>`<button type="button" class="th ${cur[k]===i?'on':''}" data-k="${k}" data-i="${i}">${headSVG(Object.assign({},cur,{[k]:i}),null,k==='acc'?19:k==='beard'?15:0)}<span>${lb}</span></button>`).join('');
     el.innerHTML=`<div class="card lookbox"><div class="dhead"><h2 style="flex:1 1 auto;margin:0">我的角色</h2><button type="button" class="dclose" data-lk="x" aria-label="關閉">✕</button></div>
-     ${bak?'':`<div class="lookpv">${stageSVG([{id:'pv',name:nm||'你',look:cur,self:true,noyou:true}])}</div>${code?'':`<input type="text" id="lookName" maxlength="8" value="${esc(nm)}" placeholder="名字" aria-label="名字" autocomplete="off">`}`}
+     ${bak?'':`<div class="lookpv">${stageSVG([{id:'pv',name:'',look:cur,self:true,noyou:true}])}</div>${code?'':`<input type="text" id="lookName" maxlength="8" value="${esc(nm)}" placeholder="名字" aria-label="名字" autocomplete="off">`}`}
      <div class="looktabs">${LOOKTABS.map(([k,lb])=>`<button type="button" data-tab="${k}" aria-pressed="${tab===k}">${lb}</button>`).join('')}</div>
      <div class="lookpane">${bak?`<div class="lookbak"><p class="rules" style="margin:0">換手機、或重新加到主畫面時，名字和角色不會跟著過去。先複製這串代碼，到新的地方貼上再按套用。</p><input type="text" id="lkCode" value="${esc((nm||'')+'|'+lookStr(cur))}" autocomplete="off" aria-label="角色代碼"><div class="row"><button type="button" class="btn ghost small" data-lk="copy">複製</button><button type="button" class="btn small" data-lk="apply">套用</button></div></div>`:tab==='hc'||tab==='skin'||tab==='shirt'?`<div class="swr">${sw(tab)}</div>`:`<div class="thr">${th(tab)}</div>`}</div>
      <div class="lookbtns"><button type="button" class="peek" data-lk="r">${uiIcon('dice')} 隨機</button><button type="button" class="peek" data-lk="b">${bak?'回去選造型':'備份角色'}</button><button type="button" class="btn" data-lk="ok">完成</button></div></div>`;
@@ -2130,41 +2135,58 @@ function charSVG(x,feetY,name,color,o){
   o=o||{}; const s=o.scale||1, fs=Math.min(12,34/Math.max(2,[...name].reduce((n,c)=>n+(c.charCodeAt(0)<256?.55:1),0)));
   const P=pxStand(x,feetY,{look:o.look,color,prop:o.prop,boss:o.boss,face:o.face,crown:o.crown});
   const inner=`${o.off?grayPx(P.svg):P.svg}<g ${P.bz}>${nameTag(x,feetY-(px48Use({look:o.look,prop:o.prop,boss:o.boss})?13:22),name,fs)}</g>
-   ${o.target?`<rect x="${x-36}" y="${P.top-6}" width="72" height="${feetY-P.top+12}" fill="transparent"/>`:''}`;
+   ${o.target?(px48Use(o)?`<rect x="${x-30}" y="${feetY-104}" width="60" height="110" fill="transparent"/>`:`<rect x="${x-36}" y="${P.top-6}" width="72" height="${feetY-P.top+12}" fill="transparent"/>`):''}`;
   const sc=s!==1?`<g transform="translate(${x} ${feetY}) scale(${s}) translate(${-x} ${-feetY})">${inner}</g>`:inner;
   return `<g class="char ${o.cls||''}" ${o.who?`data-who="${esc(o.who)}"`:''} ${o.target?`data-target="${esc(o.target)}"`:''} style="transform-origin:${x}px ${feetY}px;--hw:${Math.round(38*s)}px;${o.delay?`animation-delay:${o.delay}s`:''}">${sc}</g>`;
 }
-function svgWinner(x,feetY,name,color,i,boss,prop,look,who,tg){
+function svgWinner(x,feetY,name,color,i,boss,prop,look,who,tg,sc){
   const face=boss?'boss':['A','B','C'][hashStr((code||'')+'_'+((R&&R.round)||0)+'_'+name+'_'+(solo?solo.id:''))%3];
-  return charSVG(x,feetY,name,color,{who,target:tg?who:null,look,boss,prop,face,crown:!boss,cls:'bob',delay:i*.3});
+  return charSVG(x,feetY,name,color,{who,target:tg?who:null,look,boss,prop,face,crown:!boss,cls:'bob',delay:i*.3,scale:sc&&px48Use({look,boss,prop})?sc:1});
 }
+/* 舞台站位（11/30 選 C）：1～4 人單排；5～8 人前後兩排交錯（後排略小、左右錯開），名牌另外一層 */
+function stageLayout(n){const W=360;
+  if(n<=4){const s=[1,1.2,1.05,1,.86][n],feet=8+131*s,gap=W/(n+1);return{W,H:feet+26,P:[...Array(n)].map((_,i)=>({x:n===2?[W*.3,W*.7][i]:gap*(i+1),feet,s,row:1}))};}
+  const nb=Math.floor(n/2),nf=n-nb,sb=n<=6?.64:.58,sf=n<=6?.72:.66,bf=8+131*sb,ff=bf+(n<=6?90:84),m=n<=6?44:36,step=(W-2*m)/(n-1);
+  return{W,H:ff+26,P:[...Array(n)].map((_,j)=>{const back=nb===nf?j%2===0:j%2===1;return{x:m+j*step,feet:back?bf:ff,s:back?sb:sf,row:back?0:1};})};}
+/* 名牌：王冠＝房主、綠勾＝已準備、灰＝未準備或離線；自己的名牌是黃底藍框；後排名字最多 3 個字（放在前排兩人之間的空隙） */
+function namePlate(x,y,name,o){if(!name)return '';o=o||{};const max=o.max||6,ch=[...name],nm=ch.length>max?ch.slice(0,max-1).join('')+'…':name;
+  const fs=o.fs||10,st=o.st||'',ic=st==='host'||st==='ok'?fs*.95:0,tw=[...nm].reduce((t,c)=>t+(c.charCodeAt(0)<256?fs*.58:fs),0),w=tw+ic+10,h=fs+6,x0=x-w/2;
+  const gray=st==='wait'||st==='gone',bg=o.me?'#fff1b8':gray?'#e4dfe8':'#fffaf2',bd=o.me?'#2f86e6':st==='gone'?'#e23b2e':gray?'#9b93a6':st==='host'?'#d18f12':st==='ok'?'#2f9a4d':'#3b2f4a';
+  const icon=st==='host'?`<path d="M${x0+5} ${y+fs*.32}l${ic*.12} ${-ic*.62}l${ic*.2} ${ic*.36}l${ic*.18} ${-ic*.5}l${ic*.18} ${ic*.5}l${ic*.2} ${-ic*.36}l${ic*.12} ${ic*.62}z" fill="#ffd23f" stroke="#1d1524" stroke-width="1" stroke-linejoin="round"/>`
+    :st==='ok'?`<path d="M${x0+5} ${y}l${ic*.3} ${ic*.3}l${ic*.6} ${-ic*.6}" stroke="#2f9a4d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:'';
+  return `<g class="nplate">${o.title?`<title>${esc(name)}</title>`:''}<rect x="${x0}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}" stroke="${bd}" stroke-width="${o.me?2:1.4}"/>${icon}<text x="${x0+5+ic+(w-10-ic)/2}" y="${y+fs*.36}" text-anchor="middle" font-size="${fs}" fill="${gray?'#7a6c7e':'#3b2f4a'}" font-weight="700" font-family="Cubic11,sans-serif">${esc(nm)}</text></g>`;}
+const TAGST={'房主':'host','已準備':'ok','未準備':'wait','離線':'gone'};
 function stageSVG(list){
   const n=list.length; if(!n) return '';
-  const s=n<=3?.9:n<=5?.78:n<=7?.64:.56, W=360, feet=152, gap=W/(n+1), X=i=>n===2?[W*.32,W*.64][i]:gap*(i+1);
-  let out='';
-  list.forEach((p,i)=>{const isMe=p.self||p.id===me;
-    out+=charSVG(X(i),feet,p.name,p.color||PCOL[i%PCOL.length],{look:p.look,boss:p.boss,prop:p.prop,scale:p.boss?Math.min(1.1,s+.2):s,target:isMe?null:p.id,who:p.id,cls:isMe?'me':'',off:p.off});
-    const you=isMe&&p.name!=='你'&&!p.noyou, tx=p.tag?(you&&n<=4?'你 · ':'')+p.tag[0]:you?'你':'', tc=p.tag?p.tag[1]:'var(--muted)';
-    if(tx) out+=`<text x="${X(i)}" y="${feet+16}" text-anchor="middle" font-size="11" fill="${tc}" stroke="${tc}" stroke-width=".45" font-family="Cubic11,sans-serif">${tx}</text>`;});
-  return `<svg class="stage" viewBox="0 ${feet-124} ${W} 146" role="img" aria-label="玩家角色"><ellipse cx="${W/2}" cy="${feet+3}" rx="${n===1?54:W/2-10}" ry="6" fill="#000" opacity=".2"/>${out}</svg>`;
+  const L=stageLayout(n), order=list.map((p,i)=>i).sort((a,b)=>L.P[a].feet-L.P[b].feet);
+  let out='',pl='';
+  order.forEach(i=>{const p=list[i],q=L.P[i],isMe=p.self||p.id===me,s=p.boss?Math.min(1.1,q.s+.2):q.s;
+    out+=`<ellipse cx="${q.x}" cy="${q.feet+2}" rx="${30*q.s}" ry="${4.5*q.s}" fill="#000" opacity=".18"/>`;
+    out+=charSVG(q.x,q.feet,'',p.color||PCOL[i%PCOL.length],{look:p.look,boss:p.boss,prop:p.prop,scale:s,target:isMe?null:p.id,who:p.id,cls:isMe?'me':'',off:p.off});
+    const st=p.tag?TAGST[p.tag[0]]||'':'', back=q.row===0;
+    pl+=namePlate(q.x,q.feet+(back?9:11),p.name,{st,me:isMe&&!p.noyou&&n>1,fs:back?8.5:n>4?9:10,max:back?3:n>4?4:6,title:true});});
+  return `<svg class="stage" viewBox="0 0 ${L.W} ${L.H}" role="img" aria-label="玩家角色">${out}${pl}</svg>`;
 }
+/* 結算（11/30 選 C）：中央金色頒獎台站贏家、名字布條在台上；輸家分成左右兩小組＋前方，允許局部重疊。倒地圖是暫時的，正式姿勢之後換 */
+const LOSE_SLOTS=[[62,-62,0],[298,-60,1],[180,6,0],[56,-8,1],[300,-6,0],[98,-46,1],[332,-30,1]];
 function scene(ws,ls,line,label,opt){ opt=opt||{};
-  const W=360, ground=246, per=4, layers=[], big=ls.length<=2, px=big?4:3, base=big?18:14;
-  for(let i=0;i<ls.length;i+=per) layers.push(ls.slice(i,i+per));
-  if(!layers.length) layers.push([]);
-  let gs='', idx=0;
-  layers.forEach((row,k)=>{
-    const y=ground-base-k*22, step=Math.min(big?116:86,(W-30)/Math.max(1,row.length));
-    const x0=W/2-step*(row.length-1)/2-(row.length>1?14*(k%2?-1:1):0);
-    row.forEach((p,j)=>{gs+=svgLying(x0+j*step+(k%2?-14:big&&row.length===1?30:14),y,p.name,p.color,k%2===1,idx++,p.gave,p.prop,p.look,p.who,px,k===0);});
-  });
-  const layerTop=ground-base-(layers.length-1)*22-2-(big?4:0);
+  const W=360, ground=246, big=ls.length<=2, px=big?4:3;
+  let gs='', pl='';
+  ls.slice().map((p,i)=>({p,i,sl:LOSE_SLOTS[i%LOSE_SLOTS.length],lap:Math.floor(i/LOSE_SLOTS.length)}))
+    .sort((a,b)=>a.sl[1]-b.sl[1])
+    .forEach(({p,i,sl,lap})=>{const x=sl[0]+(lap?(sl[0]<180?18:-18):0)+(big&&ls.length===1?0:0),y=ground-14+sl[1]-lap*6;
+      gs+=svgLying(x,y,'',p.color,!!sl[2],i,p.gave,p.prop,p.look,p.who,px,true);
+      pl+=namePlate(x,y+(big?20:15),p.name,{fs:8.5,max:4,title:true});});
+  const n=ws.length, pw=Math.max(96,64*n+34), podTop=ground-66, layerTop=podTop;
   let w='', topY, bx, by;
-  if(ws.length){
-    const wstep=Math.min(90,(W-80)/ws.length), wx0=W/2-wstep*(ws.length-1)/2;
-    ws.forEach((p,i)=>{w+=svgWinner(wx0+i*wstep,layerTop,p.name,p.color,i,p.boss,p.prop,p.look,p.who,p.tg);});
-    topY=layerTop-128-54; bx=W/2-60; by=topY+2; opt._tx=wx0;
-  } else { topY=layerTop-56; bx=W/2-50; by=topY+4; }
+  const pod=`<g class="podbox"><rect x="${W/2-pw/2}" y="${podTop}" width="${pw}" height="42" rx="3" fill="#f2c94c" stroke="#1d1524" stroke-width="3"/><rect x="${W/2-pw/2}" y="${podTop}" width="${pw}" height="8" fill="#ffe08a" stroke="#1d1524" stroke-width="3"/><text x="${W/2}" y="${podTop+40}" text-anchor="middle" font-size="12" font-weight="900" fill="#b07c12" font-family="Cubic11,sans-serif">1</text></g>`;
+  if(n){
+    const wstep=Math.min(64,(pw-30)/n), wx0=W/2-wstep*(n-1)/2;
+    ws.forEach((p,i)=>{w+=svgWinner(wx0+i*wstep,layerTop,'',p.color,i,p.boss,p.prop,p.look,p.who,p.tg,.9);});
+    const names=ws.map(p=>p.name).join('、');
+    pl=`<g class="nplate"><rect x="${W/2-pw/2+6}" y="${podTop+13}" width="${pw-12}" height="18" rx="9" fill="#e8364a" stroke="#1d1524" stroke-width="2"/><text x="${W/2}" y="${podTop+26}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="Cubic11,sans-serif" ${[...names].length>7?`textLength="${pw-28}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(names)}</text></g>`+pl;
+    topY=layerTop-124-46; bx=W/2-60; by=topY+2; opt._tx=wx0;
+  } else { topY=podTop-50; bx=W/2-50; by=topY+4; }
   /* 每個字的寬度：中文 13.5、英文數字 7、空白 4.5。全用中文寬度時，英文會被拉開變成「a l l  p a s s」 */
   const cw=c=>c===' '?4.5:/[\u0020-\u007e]/.test(c)?7:13.5, tw=Math.min(W-28,[...line].reduce((t,c)=>t+cw(c),0)), bw=tw+20;
   bx=ws.length?W/2-bw/2:bx; bx=Math.max(4,Math.min(bx,W-bw-4));
@@ -2173,7 +2195,7 @@ function scene(ws,ls,line,label,opt){ opt=opt||{};
   const bubble=`<g class="bbody"><rect x="${bx}" y="${by}" width="${bw}" height="28" rx="12" fill="#fff"/><text x="${bx+10}" y="${by+19}" font-size="13" fill="#1b2331" stroke="#1b2331" stroke-width=".55" font-family="Cubic11,sans-serif" textLength="${tw}" lengthAdjust="spacingAndGlyphs">${esc(line)}</text></g><path class="btail" d="M${tx} ${by+26} l-6 11 l12 -11z" fill="#fff"/>`;
   const bfor=ws.length===1&&ws[0].who?` data-for="${esc(ws[0].who)}" data-bx="${bx}" data-bw="${bw}" data-tx="${tx}"`:'';
   const vbTop=topY-18;
-  return `<svg class="podium" ${opt.ai?`data-ai="${esc(opt.ai)}" data-aik="${esc(label+line)}"`:''} viewBox="0 ${vbTop} ${W} ${ground+14-vbTop}" role="img" aria-label="${esc(label)}"><ellipse cx="${W/2}" cy="${ground+2}" rx="${W/2-10}" ry="7" fill="#000" opacity=".25"/>${gs}<g class="dropin">${w}</g><g class="bubin"${bfor}>${bubble}</g></svg>`;
+  return `<svg class="podium" ${opt.ai?`data-ai="${esc(opt.ai)}" data-aik="${esc(label+line)}"`:''} viewBox="0 ${vbTop} ${W} ${ground+14-vbTop}" role="img" aria-label="${esc(label)}"><ellipse cx="${W/2}" cy="${ground-6}" rx="${W/2-10}" ry="9" fill="#000" opacity=".16"/>${pod}${gs}<g class="dropin">${w}</g>${pl}<g class="bubin"${bfor}>${bubble}</g></svg>`;
 }
 function podium(D){
   if(!D.parts.length)return'';
