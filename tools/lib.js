@@ -24,7 +24,7 @@ module.exports={chromium,BASE,ctx,page,shot,name,typeNum,reset,layout,SHOTS};
 async function room(b,n,opt={}){const cs=[],ps=[];for(let i=0;i<n;i++){cs.push(await ctx(b,opt));}
  const p0=await page(cs[0]);await name(p0,'房主阿明');await p0.click('#create');await p0.waitForSelector('#copyCode');
  const code=await p0.textContent('.codebox b');ps.push(p0);
- for(let i=1;i<n;i++){const p=await page(cs[i],BASE+'#'+code);await name(p,['小美','大雄','胖虎'][i-1],'#joinBtn');await p.click('#joinBtn');await p.waitForSelector('#ready');ps.push(p);}
+ for(let i=1;i<n;i++){const p=await page(cs[i],BASE+'#'+code);await name(p,['小美','大雄','胖虎','靜香','小杉','出木杉','技安'][i-1],'#joinBtn');await p.click('#joinBtn');await p.waitForSelector('#ready');ps.push(p);}
  return{code,ps,cs};}
 const guess=async(p,s)=>{await typeNum(p,s);await p.click('.pad [data-k="ok"]');await p.waitForTimeout(120);};
 module.exports.room=room;module.exports.guess=guess;
