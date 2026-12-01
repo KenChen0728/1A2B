@@ -665,7 +665,8 @@ body.peeking .stack,body.peeking #toast{top:calc(176px + var(--safe-top))}
 </style>
 <style id="themeV2">
 /* ===== 2026-11-30 新美術：可愛派對像素風（設計圖在 design/ref/） ===== */
-:root{
+/* 新美術只有淺色版：手機設成深色模式也一樣（後面兩個選擇器是為了蓋過舊的深色模式設定） */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{color-scheme:light;--cs:light;
   --paper:#fdf5e8; --grid:#f6e8d2; --card:#fffaf2; --ink:#3b2f5c; --fg:#3a3046; --muted:#7a6c7e;
   --line:#ead9c0; --tile:#fff2dc; --key:#ffd65a; --keyfg:#3b2f4a; --ol:#3b2f4a; --sh:rgba(59,47,74,.22);
   --red:#f0533e; --redd:#b33a2a; --blu:#2f86e6; --blud:#1d5fae; --tea:#55bf6a; --tead:#35884a;
@@ -927,7 +928,7 @@ try{
 </script>
 <script>
 const app=document.getElementById('app');
-const APP_VERSION='2026.12.01-9';
+const APP_VERSION='2026.12.02-1';
 /* 房間資料格式的版本：資料結構沒變就不要動它，新舊版手機才能同房。ROOM_MIN 以前的房間格式不確定，不接。 */
 const ROOM_VER='2026.11.05-6', ROOM_MIN='2026.11.03-2';
 const MAXP=8, CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
