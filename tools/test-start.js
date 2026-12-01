@@ -11,7 +11,7 @@ const vs=p=>p.evaluate(()=>{const e=document.getElementById('vsM');return{on:!e.
  await p.click('#soloQuit').catch(()=>{});await p.waitForTimeout(100);await p.click('#soloBack');await p.waitForTimeout(150);await p.click('#giveUp');await p.click('#giveUp');await p.waitForTimeout(150);await p.click('#soloAgain');await p.click('#randSecret');await p.click('.pad [data-k="ok"]');await p.waitForTimeout(300);await p.click('#vsM');await p.waitForTimeout(80);ok((await vs(p)).on===false,'單人：點一下可以跳過');await c.close();
  // 三人互猜，大雄卡住
  await reset();let r=await room(b,3,{vp:{width:402,height:810}});let [h,a,x]=r.ps;
- const look=await h.evaluate(()=>app.querySelector('svg.stage').innerHTML);ok(/未準備/.test(look),'大廳：標出未準備');
+ const look=await h.evaluate(()=>app.querySelector('svg.stage').innerHTML);ok(/data-st="wait"/.test(look),'大廳：標出未準備（名牌灰色）');
  ok(await h.evaluate(()=>{const c=[...document.querySelectorAll('svg.stage g.char')].find(g=>g.dataset.who!==me);return !/#(?!([0-9a-f]{2})\1\1)[0-9a-f]{6}/i.test(c.querySelector('path,rect').parentNode.innerHTML.split('<text')[0]);}),'大廳：沒準備的人是灰色');
  await a.click('#ready');await x.click('#ready');await h.waitForTimeout(250);await h.click('#start');await a.waitForSelector('.pad');
  ok((await a.$$('.rp')).length===3&&(await a.$$('.rp.wait')).length===3,'出題：還沒出題的人是灰色');

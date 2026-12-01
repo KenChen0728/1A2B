@@ -927,7 +927,7 @@ try{
 </script>
 <script>
 const app=document.getElementById('app');
-const APP_VERSION='2026.12.01-8';
+const APP_VERSION='2026.12.01-9';
 /* 房間資料格式的版本：資料結構沒變就不要動它，新舊版手機才能同房。ROOM_MIN 以前的房間格式不確定，不接。 */
 const ROOM_VER='2026.11.05-6', ROOM_MIN='2026.11.03-2';
 const MAXP=8, CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -2435,7 +2435,7 @@ function namePlate(x,y,name,o){if(!name)return '';o=o||{};const max=o.max||6,ch=
   const gray=st==='wait'||st==='gone',bg=o.me?'#fff1b8':gray?'#e4dfe8':'#fffaf2',bd=o.me?'#2f86e6':st==='gone'?'#e23b2e':gray?'#9b93a6':st==='host'?'#d18f12':st==='ok'?'#2f9a4d':'#3b2f4a';
   const icon=st==='host'?`<path d="M${x0+5} ${y+fs*.32}l${ic*.12} ${-ic*.62}l${ic*.2} ${ic*.36}l${ic*.18} ${-ic*.5}l${ic*.18} ${ic*.5}l${ic*.2} ${-ic*.36}l${ic*.12} ${ic*.62}z" fill="#ffd23f" stroke="#1d1524" stroke-width="1" stroke-linejoin="round"/>`
     :st==='ok'?`<path d="M${x0+5} ${y}l${ic*.3} ${ic*.3}l${ic*.6} ${-ic*.6}" stroke="#2f9a4d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:'';
-  return `<g class="nplate">${o.title?`<title>${esc(name)}</title>`:''}<rect x="${x0}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}" stroke="${bd}" stroke-width="${o.me?2:1.4}"/>${icon}<text x="${x0+5+ic+(w-10-ic)/2}" y="${y+fs*.36}" text-anchor="middle" font-size="${fs}" fill="${gray?'#7a6c7e':'#3b2f4a'}" font-weight="700" font-family="Cubic11,sans-serif">${esc(nm)}</text></g>`;}
+  return `<g class="nplate" data-st="${o.st||''}">${o.title?`<title>${esc(name)}</title>`:''}<rect x="${x0}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}" stroke="${bd}" stroke-width="${o.me?2:1.4}"/>${icon}<text x="${x0+5+ic+(w-10-ic)/2}" y="${y+fs*.36}" text-anchor="middle" font-size="${fs}" fill="${gray?'#7a6c7e':'#3b2f4a'}" font-weight="700" font-family="Cubic11,sans-serif">${esc(nm)}</text></g>`;}
 const TAGST={'房主':'host','已準備':'ok','未準備':'wait','離線':'gone'};
 function stageSVG(list,opt){opt=opt||{};
   const n=list.length; if(!n) return '';
