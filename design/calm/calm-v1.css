@@ -1,0 +1,48 @@
+/* ===== 12/07 收斂版：同樣的美術素材，裝飾和顏色減量（太花俏的回饋） =====
+   規則：①裝飾只留在首頁 logo、舞台、VS、結算標題這些「時刻」②一個畫面只有一兩個鮮豔的主要按鈕，其他按鈕奶油色＋彩色小圖示
+   ③外框 3px→2px、陰影變淺 ④背景格子幾乎看不出來 */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--grid:#faefdf;--sh:rgba(59,47,74,.14);--soft:#fff8ea}
+/* 卡片、外框 */
+.card{border-width:2px;box-shadow:0 3px 0 var(--sh)}
+.btn{box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.3),0 0 0 2px var(--ol),0 3px 0 2px var(--ol);
+  text-shadow:-1.5px 0 var(--ol),1.5px 0 var(--ol),0 -1.5px var(--ol),0 1.5px var(--ol)}
+.btn:active:not(:disabled){box-shadow:inset 0 -3px 0 rgba(0,0,0,.14),0 0 0 2px var(--ol)}
+.homemenu .btn,.homeact .btn{box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.3),0 0 0 2px var(--ol),0 4px 0 2px var(--ol)}
+.homemenu .btn{text-shadow:1px 0 #fff,-1.5px 0 var(--ol),2.5px 0 var(--ol),0 -1.5px var(--ol),0 1.5px var(--ol)}
+input[type=text],textarea{border-width:2px}
+.codebox{box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol)}
+.card:not(.homehero) svg.stage.stbg,svg.podium{outline-width:2px}
+.ribbon,.homehero .mytag{border-width:2px}
+/* 拿掉到處都有的裝飾：標題列彩旗、首頁角色旁紙花、logo 小閃光、按鈕旁閃光線、結算紙花 */
+header:not(.home){background:none}
+.homehero{background:none}
+h1.logo .dec.sm{display:none}
+#create::before,#create::after,#start::before,#start::after{content:none}
+.mres{background-image:none}
+.card.res{background-image:none}
+/* 首頁：開新房間（紅）、加入房間（藍）是主要按鈕；邊緣人模式改成奶油色次要按鈕 */
+.homemenu #goSolo{background:var(--soft);color:var(--ink);text-shadow:none}
+/* 數字鍵：奶油色、深色粗數字（原本整片黃色）；確定維持藍色；刪除改奶油色紅字 */
+.pad button{background:var(--soft);color:var(--ol);
+  box-shadow:inset 0 -4px 0 rgba(59,47,74,.10),0 0 0 2px var(--ol),0 3px 0 2px var(--ol);
+  text-shadow:1px 0 currentColor,0 1px currentColor,1px 1px currentColor}
+.pad button:active{box-shadow:inset 0 -2px 0 rgba(59,47,74,.10),0 0 0 2px var(--ol)}
+.pad [data-k="del"]{background:var(--soft);color:#c2412f;box-shadow:inset 0 -4px 0 rgba(59,47,74,.10),0 0 0 2px var(--ol),0 3px 0 2px var(--ol)}
+.pad [data-k="ok"]{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.3),0 0 0 2px var(--ol),0 3px 0 2px var(--ol);
+  text-shadow:1px 0 currentColor,-1.5px 0 var(--ol),2.5px 0 var(--ol),0 -1.5px var(--ol),0 1.5px var(--ol)}
+.padbox:not(.setp) .slot{box-shadow:0 0 0 2px var(--ol),inset 0 -3px 0 #ece4f4}
+/* 提示、小天使、放棄：奶油色＋原本的彩色小圖示 */
+#hintBtn,[id$="Angel"].tool,#soloAngel,#mpAngel,#giveUp{background:var(--soft)}
+#giveUp{color:#b0402f}
+/* 右邊的筆記、戰況、聊天：同一個顏色 */
+#notesFab,#arenaFab,#chatFab{background:#efe7fb}
+.nfab{border-width:2px}
+/* 大廳規則：彩色標籤改成同一種淺色標籤 */
+.pchip.fill{background:var(--soft)!important;color:var(--ink)!important;font-family:var(--f-body);font-weight:600;box-shadow:0 0 0 1.5px var(--ol)}
+/* 編輯角色：分頁沒選的奶油色、選中淡黃；隨機、備份改回奶油色 */
+.looktabs.ltab7 button{background:var(--soft);box-shadow:0 0 0 2px var(--ol),0 2px 0 2px var(--ol)}
+.looktabs.ltab7 button[aria-pressed=true]{background:#ffe48a;box-shadow:0 0 0 2px var(--ol),0 2px 0 2px var(--ol)}
+.lookbtns .peek[data-lk="r"],.lookbtns .peek[data-lk="b"]{background:var(--soft);color:var(--ink);text-shadow:none}
+/* 彩帶標題外框變細 */
+.chead h2.ht,.mres .rrib,.lookbox .dhead h2{box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol)}
+.card.res h1{box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol)}
