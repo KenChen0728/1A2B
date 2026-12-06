@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="幾A幾B">
-<meta name="theme-color" content="#1d3a6b">
+<meta name="theme-color" content="#fdf5e8">
 <meta name="description" content="和朋友連線猜數字的小遊戲。開房傳邀請碼大家一起猜，也能一個人打魔王。">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -898,6 +898,34 @@ h1.logo .dec.sm{display:none}
 /* 彩帶標題外框變細 */
 .chead h2.ht,.mres .rrib,.lookbox .dhead h2{box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol)}
 .card.res h1{box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol)}
+/* ===== 12/07 收斂版（二）：還是舊樣式的視窗和抽屜統一成同一套外觀 =====
+   參考：Roblox 介面指南（優先順序、一致性）、像素介面可讀性（同一套外框、少量顏色）、Wordle（遊戲畫面只放必要的東西） */
+/* 視窗和抽屜的標題：一律紫色緞帶（和猜題、編輯角色一樣） */
+.dhead{justify-content:space-between}
+.upd .dhead h2,.dhead h2{flex:0 1 auto!important;display:inline-block;max-width:calc(100% - 56px);padding:2px 14px 3px;color:#fff;background:#7b4fc4;border-radius:10px;
+  box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol);font-family:var(--f-disp);font-size:18px;line-height:1.3;
+  text-shadow:-1.5px 0 var(--ol),1.5px 0 var(--ol),0 -1.5px var(--ol),0 1.5px var(--ol)}
+.drawer .dhead .lbl{flex:0 1 auto!important;display:inline-block;padding:2px 12px 3px;color:#fff;background:#7b4fc4;border-radius:10px;
+  box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol);font-family:var(--f-disp);font-size:15px;line-height:1.3;
+  text-shadow:-1.5px 0 var(--ol),1.5px 0 var(--ol),0 -1.5px var(--ol),0 1.5px var(--ol)}
+.drawer .dhead .lbl+*{margin-left:auto}
+.drawer .dhead .lbl{font-size:14px}.drawer .dhead .peek,.drawer .dhead .share{white-space:nowrap}
+.dclose{width:40px;height:40px;font-size:18px;border:0;background:var(--soft);color:var(--ol);box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol)}
+/* 抽屜：粗一點的左邊框、柔和陰影 */
+.drawer{border-left:2px solid var(--ol);box-shadow:-6px 0 0 var(--sh),-10px 0 24px rgba(59,47,74,.18)}
+/* 選項方塊（遊戲設定、邊緣人設定、筆記數字）：奶油色＋外框，選中的才上色 */
+.pk{background:var(--soft);color:var(--ink);box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol);border-radius:10px}
+.pk:active{box-shadow:0 0 0 2px var(--ol)}
+.pk[aria-pressed=true]{color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.16),0 0 0 2px var(--ol),0 3px 0 2px var(--ol);
+  text-shadow:-1.5px 0 var(--ol),1.5px 0 var(--ol),0 -1.5px var(--ol),0 1.5px var(--ol)}
+.pk.amb[aria-pressed=true]{color:#fff}
+.pk[aria-pressed=true] small{opacity:.95}
+/* 取名字：標題緞帶置中 */
+.namecard{text-align:center}
+.namecard h2{display:inline-block;padding:2px 16px 3px;margin:0 0 10px;color:#fff;background:#7b4fc4;border-radius:10px;box-shadow:0 0 0 2px var(--ol),0 3px 0 2px var(--ol);
+  font-family:var(--f-disp);text-shadow:-1.5px 0 var(--ol),1.5px 0 var(--ol),0 -1.5px var(--ol),0 1.5px var(--ol)}
+/* 小天使卡片：和其他卡片一樣的深色外框 */
+.angelcard{border:2px solid var(--ol);background:var(--card);box-shadow:0 4px 0 var(--sh),0 10px 24px rgba(59,47,74,.2)}
 </style>
 </head>
 <body>
@@ -977,7 +1005,7 @@ try{
 </script>
 <script>
 const app=document.getElementById('app');
-const APP_VERSION='2026.12.07-1';
+const APP_VERSION='2026.12.07-2';
 /* 房間資料格式的版本：資料結構沒變就不要動它，新舊版手機才能同房。ROOM_MIN 以前的房間格式不確定，不接。 */
 const ROOM_VER='2026.11.05-6', ROOM_MIN='2026.11.03-2';
 const MAXP=8, CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';

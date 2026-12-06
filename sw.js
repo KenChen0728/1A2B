@@ -2,7 +2,7 @@
    開網頁時一律先向網站確認新版（不會卡在舊版），沒有網路、網路卡住或網站回錯誤時才用手機裡的備份，
    所以沒網路也打得開，可以玩邊緣人模式。Firebase、Google 字型都不經過這裡。
    這個網域還放了其他程式，快取是共用的：名稱一律用 1a2b- 開頭，只清自己的舊快取，別人的絕對不動。 */
-const PREFIX='1a2b-', CACHE=PREFIX+'v2', OLD=['ab-v1'];
+const PREFIX='1a2b-', CACHE=PREFIX+'v3', OLD=['ab-v1'];
 const CORE=['./','manifest.webmanifest','favicon-32.png','icon-180.png','icon-192.png','icon-512.png'];
 const NAV_MS=3000, ASSET_MS=6000;
 const HELP=['friends1','friends3','friends4','fun1','fun2','modes2','modes3','rule2','rule3','solo1','solo2','solo3','stuck1','stuck2','stuck3','watch0','watch1'].map(n=>'help/'+n+'.webp');
