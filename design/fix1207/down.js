@@ -1,0 +1,10 @@
+const {chromium,ctx,page,reset,name}=require('/home/claude/1a2b/tools/lib');
+(async()=>{await reset();const b=await chromium.launch();const c=await ctx(b,{vp:{width:402,height:874},dsf:2});const p=await page(c);const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await name(p,'Ken');await p.click('#goSolo');await p.click('[data-smode="duel"]');await p.click('[data-stage="bank"]').catch(()=>{});await p.click('#soloStart');await p.waitForTimeout(300);
+await p.click('#randSecret').catch(()=>{});await p.click('.pad [data-k="ok"]').catch(()=>{});await p.waitForTimeout(3500);
+await p.evaluate(()=>{const v=document.getElementById('vsM');if(v&&!v.hidden)v.click();});await p.waitForTimeout(800);await p.click('#arenaFab');await p.waitForTimeout(600);
+await p.evaluate(()=>{const g=document.querySelector('#arena g.char[data-target]');stickOn(g,'hammer',{head:true,u:0,v:0});stickOn(g,'tomato',{head:true,u:0,v:.1});stickOn(g,'egg',{head:false,u:.3,v:0});});
+await p.waitForTimeout(300);await p.screenshot({path:'d0.png'});
+await p.evaluate(()=>{const g=document.querySelector('#arena g.char[data-target]');knock(g,'hammer','me');});await p.waitForTimeout(900);await p.screenshot({path:'d1.png'});
+console.log(await p.evaluate(()=>{const g=document.querySelector('#arena g.char[data-target]');const h=g.querySelector('.hd');const r=px48Act({boss:g.querySelector('.pzl').dataset.b},'prone');stickOn(g,'tomato',{head:true,u:0,v:0});return JSON.stringify({tr:h.getAttribute('transform'),bb:h.getBBox(),hy:r&&r.hy,u:g.querySelector('.pzl').dataset.u,b:g.querySelector('.pzl').dataset.b});}));await p.waitForTimeout(300);await p.screenshot({path:'d2.png'});
+console.log('errs',errs);await b.close();})().catch(e=>{console.error(e);process.exit(1)});
