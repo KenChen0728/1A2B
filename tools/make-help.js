@@ -5,7 +5,7 @@ const W=366,H=206,opt={dsf:2};
 const LOOK='1.1.1.1.3.0.0';
 async function grab(p,n,sel,dy=0){ // 把 sel 捲到畫面上方，截一塊固定大小（比例和說明的圖框一樣）
   const y=await p.evaluate(({sel,dy})=>{const e=document.querySelector(sel);const r=e.getBoundingClientRect();const t=r.top+scrollY-dy;window.scrollTo(0,Math.max(0,t-20));return Math.round(t-Math.max(0,t-20)>=0?(document.querySelector(sel).getBoundingClientRect().top-dy):0);},{sel,dy});
-  await p.waitForTimeout(120);
+  await p.evaluate(()=>{const t=document.getElementById('toast');if(t)t.hidden=true;});await p.waitForTimeout(320); /* 等換畫面的動畫做完，提示字收掉 */
   const vp=p.viewportSize(),top=Math.max(0,Math.min(y,vp.height-H));
   await p.screenshot({path:`${RAW}/${n}.png`,clip:{x:(vp.width-W)/2,y:top,width:W,height:H}});}
 (async()=>{await reset();const b=await chromium.launch();
